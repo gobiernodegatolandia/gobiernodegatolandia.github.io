@@ -98,55 +98,50 @@ function parseContenido(contenido, nombreArchivo) {
     return ley;
 }
 
-// Escaneo automatico de la carpeta /bor/leyes/ (funciona en servidores
-// estaticos como GitHub Pages, que devuelven el listado de la carpeta).
-async function escanearCarpetaLeyes() {
+// Nombres de archivo de la carpeta /bor/leyes/.
+// GitHub Pages NO permite listar directorios (devuelve 404), asi que usamos
+// dos vias: (1) un manifest opcional bor/leyes/_indice.txt, creado solo por
+// quien quiera usarlo; (2) sondeo directo de ids conocidos. Para ANADIR una
+// ley basta con subir su archivo y recargar: se descubre sola via manifest o
+// porque su id este en la lista de sondeo. La lista de sondeo solo hay que
+// tocarla si se RETIRA una ley.
+async function nombresDeArchivosLeyes() {
+    // Via 1: manifest opcional (una linea por archivo, admite comentarios #)
     try {
-        const res = await fetchSinCache(BOR_CARPETA_LEYES);
-        if (!res.ok) return null;
-        const html = await res.text();
-        const enlaces = [...html.matchAll(/href="([^"?#]+?\.(?:js|txt|md))"/gi)].map(m => m[1]);
-        const nombres = [...new Set(enlaces)]
-            .filter(n => !n.includes('/') && n !== 'index.html' && !/^LEY-EJEMPLO\./i.test(n));
-        if (!nombres.length) return null;
-        const archivos = nombres.sort((a, b) => a.localeCompare(b, 'es'));
-        const leyes = await Promise.all(archivos.map(async nombre => {
-            try {
-                const r = await fetchSinCache(BOR_CARPETA_LEYES + encodeURIComponent(nombre));
-                if (!r.ok) return null;
-                return parseLeyFile(await r.text(), nombre);
-            } catch (e) { return null; }
-        }));
-        return leyes.filter(Boolean);
-    } catch (e) {
-        return null;
-    }
+        const res = await fetchSinCache(BOR_CARPETA_LEYES + '_indice.txt');
+        if (res.ok) {
+            const txt = await res.text();
+            const nombres = [...new Set(txt.split(/\r?\n/)
+                .map(l => l.trim())
+                .filter(l => l && !l.startsWith('#') && /\.(js|txt|md)$/i.test(l)))]
+                .sort((a, b) => a.localeCompare(b, 'es'));
+            if (nombres.length) return nombres;
+        }
+    } catch (e) { /* sigue al sondeo */ }
+    // Via 2: sondeo de ids conocidos (defaults + ampliacion opcional)
+    const idsBase = ['constitucion', 'sanidad', 'carreteras', 'incendios', 'educacion', 'accesibilidad',
+        'loidg', 'justicia', 'divisionterritorial', 'nedg', 'ntdg', 'ndtig', 'publicidad',
+        'dispositivos-electronicos', 'lsp', 'telecomunicaciones', 'gdg2026017', 'lpdap',
+        'lodepearpdrzr', 'lacrandp'];
+    const extra = (typeof BOR_LEYES_IDS !== 'undefined' && Array.isArray(BOR_LEYES_IDS)) ? BOR_LEYES_IDS : [];
+    const ids = [...new Set(idsBase.concat(extra))];
+    return ids.map(id => id + '.js');
 }
 
-// Alternativa si el servidor no permite listar carpetas: sondear los ids
-// conocidos (solo hay que tocar esta lista si se RETIRA una ley; para
-// anadir una basta con subir su archivo y recargar la pagina).
-async function cargarPorIndiceEstatico() {
-    const ids = (typeof BOR_LEYES_IDS !== 'undefined' && Array.isArray(BOR_LEYES_IDS))
-        ? BOR_LEYES_IDS
-        : ['constitucion', 'sanidad', 'carreteras', 'incendios', 'educacion', 'accesibilidad',
-           'loidg', 'justicia', 'divisionterritorial', 'nedg', 'ntdg', 'ndtig', 'publicidad',
-           'dispositivos-electronicos', 'lsp', 'telecomunicaciones', 'gdg2026017', 'lpdap',
-           'lodepearpdrzr', 'lacrandp'];
-    const leyes = await Promise.all(ids.map(async id => {
+async function escanearCarpetaLeyes() {
+    const nombres = await nombresDeArchivosLeyes();
+    const leyes = await Promise.all(nombres.map(async nombre => {
         try {
-            const r = await fetchSinCache(BOR_CARPETA_LEYES + id + '.js');
+            const r = await fetchSinCache(BOR_CARPETA_LEYES + encodeURIComponent(nombre));
             if (!r.ok) return null;
-            return parseLeyFile(await r.text(), id + '.js');
+            return parseLeyFile(await r.text(), nombre);
         } catch (e) { return null; }
     }));
     return leyes.filter(Boolean);
 }
 
 async function cargarLeyes() {
-    let leyes = await escanearCarpetaLeyes();
-    if (!leyes || !leyes.length) leyes = await cargarPorIndiceEstatico();
-    return leyes;
+    return escanearCarpetaLeyes();
 }
 
 // Orden de publicacion: por numero de BOR si la meta lo contiene
@@ -173,29 +168,13 @@ async function publicarLeyes() {
 }
 
 // ------------------------------------------------------------
-// Recarga automatica: si detecta una ley nueva o modificada en la
-// carpeta (comparando tamano + primeras lineas de cada archivo),
-// vuelve a cargarlas todas y avisa con un aviso discreto.
+// Recarga automatica: si detecta una ley nueva o modificada (comparando
+// tamano + primeras lineas de cada archivo), vuelve a cargarlas todas y
+// avisa con un aviso discreto.
 // ------------------------------------------------------------
-// Lista los nombres de archivo de la carpeta sin cache (null si el
-// servidor no permite listar directorios: entonces el vigilante no actua).
-async function listarArchivosLeyes() {
-    try {
-        const res = await fetchSinCache(BOR_CARPETA_LEYES);
-        if (!res.ok) return null;
-        const html = await res.text();
-        const enlaces = [...html.matchAll(/href="([^"?#]+?\.(?:js|txt|md))"/gi)].map(m => m[1]);
-        const nombres = [...new Set(enlaces)]
-            .filter(n => !n.includes('/') && n !== 'index.html')
-            .sort((a, b) => a.localeCompare(b, 'es'));
-        return nombres.length ? nombres : null;
-    } catch (e) { return null; }
-}
-
 async function firmaLeyes() {
     try {
-        const nombres = await listarArchivosLeyes();
-        if (!nombres) return null;
+        const nombres = await nombresDeArchivosLeyes();
         const partes = await Promise.all(nombres.map(async nombre => {
             try {
                 const t = await (await fetchSinCache(BOR_CARPETA_LEYES + encodeURIComponent(nombre))).text();
