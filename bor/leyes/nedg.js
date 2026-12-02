@@ -8,63 +8,65 @@ historial:
   - 09/06/2026 · Publicación iniciar (BOR nº 010)
   - 09/07/2026 · Entrada en vigor
 texto: |-
-PREÁMBULO
+PREÁMBULO 
 
-La instalación eléctrica doméstica es un elemento esencial para la vida cotidiana de las ciudadanas y ciudadanos del Reino Democrático de Gatolandia, cuya seguridad, fiabilidad y eficiencia constituyen un interés general cuya protección compete a los poderes públicos.
+La instalación eléctrica doméstica es un elemento esencial para la vida cotidiana de las ciudadanas y ciudadanos del Reino Democrático de Gatolandia, cuya seguridad, fiabilidad y eficiencia constituyen un interés general cuya protección compete a los poderes públicos. 
 
-Las sucesivas transformaciones tecnológicas —la generalización del autoconsumo fotovoltaico, la irrupción del vehículo eléctrico y la digitalización de los contadores— exigen un marco normativo moderno, exigente y adaptado a la realidad del siglo XXI, que garantice al mismo tiempo la protección de las personas frente al riesgo eléctrico y el impulso de una transición energética ordenada.
+Las sucesivas transformaciones tecnológicas —la generalización del autoconsumo fotovoltaico, la irrupción del vehículo eléctrico y la digitalización de los contadores— exigen un marco reglamentario moderno, exigente y adaptado a la realidad del siglo XXI, que garantice al mismo tiempo la protección de las personas frente al riesgo eléctrico y el impulso de una transición energética ordenada. 
 
-Los siniestros de origen eléctrico en el hogar, en su mayoría evitables mediante instalaciones correctas, materiales adecuados y mantenimiento periódico, justifican un nivel de protección elevado y uniforme en todo el territorio del Reino, sin distinción entre espacios públicos y privados.
+Los siniestros de origen eléctrico en el hogar, en su mayoría evitables mediante instalaciones correctas, materiales adecuados y mantenimiento periódico, justifican un nivel de protección elevado, uniforme y de obligado cumplimiento en todo el territorio del Reino, sin distinción entre espacios públicos y privados. 
 
-Por ello, con arreglo a las facultades conferidas por la Constitución del Reino Democrático de Gatolandia, el Gobierno presenta a la Asamblea Popular la siguiente,
+En virtud de la habilitación legal conferida por la Asamblea Nacional a través de la Ley de Servicios Eléctricos, que faculta al Ejecutivo para dictar las disposiciones técnicas reglamentarias necesarias para su desarrollo y ejecución, el Gobierno del Reino Democrático de Gatolandia aprueba la presente 
 
-LEY
+NORMATIVA ELÉCTRICA DOMÉSTICA DE GATOLANDIA (NEDG)
+
+
 
 TÍTULO PRELIMINAR. DISPOSICIONES GENERALES
 
 Artículo 1. Objeto y ámbito de aplicación.
 
-1. Esta Ley tiene por objeto regular las instalaciones eléctricas de uso doméstico en el Reino Democrático de Gatolandia, comprendiendo su diseño, cálculo, ejecución, verificación, puesta en servicio, modificación, ampliación, mantenimiento, inspección, certificación y explotación.
+1. Esta Normativa tiene por objeto regular las instalaciones eléctricas de uso doméstico en el Reino Democrático de Gatolandia, comprendiendo su diseño, cálculo, ejecución, verificación, puesta en servicio, modificación, ampliación, mantenimiento, inspección, certificación y explotación.
 2. Será de aplicación a toda vivienda, ya sea unifamiliar, plurifamiliar o destinada a residencia temporal, incluidas sus zonas comunes asociadas y las instalaciones de autoconsumo y de recarga de vehículos eléctricos vinculadas a ellas, tanto en espacios públicos como en lugares privados.
-3. Quedan excluidas del ámbito de esta Ley las instalaciones industriales y de servicios, que se regirán por su normativa específica, sin perjuicio de la aplicación subsidiaria de esta Ley cuando así lo disponga su normativa propia.
+3. Quedan excluidas del ámbito de esta Normativa las instalaciones industriales y de servicios, que se regirán por su normativa específica, sin perjuicio de la aplicación subsidiaria de esta Normativa cuando así lo disponga su normativa propia.
 
 Artículo 2. Definiciones.
 
-A los efectos de esta Ley, se entiende por:
+A los efectos de esta Normativa, se entiende por:
 
-- NEDG: Normativa Eléctrica Doméstica de Gatolandia, conjunto de disposiciones técnicas de desarrollo de esta Ley.
+- NEDG: Normativa Eléctrica Doméstica de Gatolandia. La presente Normativa constituye en sí misma la NEDG, con todas sus especificaciones técnicas, y sus remisiones internas a la NEDG se entenderán hechas a sus propios preceptos. Las disposiciones que la desarrollen tendrán el carácter de Instrucciones Técnicas Complementarias (ITC) y no podrán establecer requisitos inferiores a los de esta Normativa.
 - IGA: Interruptor General Automático del cuadro eléctrico doméstico.
 - ID: Interruptor Diferencial.
 - PIA: Pequeño Interruptor Automático de protección de circuito.
 - PCS: Protección contra Sobretensiones de origen atmosférico o de conmutación.
 - PSS: Protección contra Subtensiones.
 - ICP: Interruptor de Control de Potencia.
-- LSZH: cables con cubierta Libre de Sustancias Halogenadas (Low Smoke Zero Halogen).
+- LSZH: cables con cubierta Libre de Sustancias Halogenadas (*Low Smoke Zero Halogen*).
 - Obturador de seguridad: dispositivo de protección de tomas de corriente que impide la introducción de objetos extraños en los alveolos.
 - Circuito: conjunto de conductores y componentes alimentados desde un mismo PIA y protegidos por él.
-- Zona de baño: volumen delimitado alrededor de la ducha, bañera o lavabo, clasificado en zonas 0, 1 y 2 conforme a la NEDG.
+- Zona de baño: volumen delimitado alrededor de la ducha, bañera o lavabo, clasificado en zonas 0, 1 y 2 conforme a la presente NEDG.
 - Autoconsumo: consumo por parte de una persona usuaria de energía eléctrica producida en su propia instalación, con o sin excedentes.
-- Instalador habilitado: persona física o jurídica autorizada conforme al artículo 51 de esta Ley.
-- Boletín de Instalación Eléctrica (BIE): documento expedido por instalador habilitado que acredita la ejecución o modificación conforme a esta Ley.
+- Instalador habilitado: persona física o jurídica autorizada conforme al artículo 51 de esta Normativa.
+- Boletín de Instalación Eléctrica (BIE): documento expedido por instalador habilitado que acredita la ejecución o modificación conforme a esta Normativa.
 - Certificado de Instalación Individual (CII): documento suscrito por instalador habilitado que acredita la verificación de la instalación.
 
 Artículo 3. Características generales de la tensión de suministro.
 
 1. Toda instalación doméstica funcionará con corriente alterna a 230 V de tensión nominal entre fases y conductores y 50 Hz de frecuencia.
-2. Las variaciones admitidas en las condiciones de suministro se ajustarán a lo dispuesto en la NEDG, que no podrá admitir desviaciones superiores al ±10 % de la tensión nominal ni al ±0,5 Hz de la frecuencia nominal.
+2. Las variaciones admitidas en las condiciones de suministro se ajustarán a lo dispuesto en la presente NEDG, que no podrá admitir desviaciones superiores al ±10 % de la tensión nominal ni al ±0,5 Hz de la frecuencia nominal.
 3. El esquema de conexión a tierra de las instalaciones domésticas será, con carácter general, del tipo TN-S, admitiéndose el esquema TT en núcleos rurales o edificios antiguos en tanto no se complete su adaptación conforme al Título XI.
 
 Artículo 4. Obligatoriedad general de seguridad.
 
 1. Toda instalación eléctrica doméstica deberá proyectarse y ejecutarse de forma que no presente riesgo de daño a las personas ni a los bienes, ni produzca perturbaciones en otras instalaciones o equipos.
 2. La responsabilidad por los daños derivados de una instalación defectuosa corresponderá a quien la ejecute, mantenga o explote, conforme a la legislación civil y penal aplicable.
-3. La mera conformidad formal con los mínimos de esta Ley no eximirá de la obligación de adoptar toda medida razonable para garantizar la seguridad efectiva de la instalación.
+3. La mera conformidad formal con los mínimos de esta Normativa no eximirá de la obligación de adoptar toda medida razonable para garantizar la seguridad efectiva de la instalación.
 
 Artículo 5. Uso de materiales. Obligatoriedad de conductores libres de halógenos.
 
-1. Todos los materiales, aparatos y componentes empleados en las instalaciones reguladas por esta Ley deberán estar certificados conforme a la NEDG y disponer de marcado de conformidad.
+1. Todos los materiales, aparatos y componentes empleados en las instalaciones reguladas por esta Normativa deberán estar certificados conforme a la presente NEDG y disponer de marcado de conformidad.
 2. Los cables y conductores libres de sustancias halogenadas (LSZH) tendrán carácter obligatorio en todas las instalaciones y en todos los emplazamientos, públicos o privados, incluidos viviendas, garajes, trasteros, cuartos técnicos, jardines y cualquier otro lugar de uso doméstico o comunitario.
-3. Queda prohibida la comercialización, instalación y utilización de cables con cubiertas halogenadas en las instalaciones reguladas por esta Ley.
+3. Queda prohibida la comercialización, instalación y utilización de cables con cubiertas halogenadas en las instalaciones reguladas por esta Normativa.
 
 
 
@@ -99,11 +101,11 @@ Artículo 8. Tipos de cable.
 
 Todos los cables empleados en instalaciones domésticas deberán ser:
 
-- LSZH (libres de halógenos), con carácter general conforme al artículo 5.2 de esta Ley;
+- LSZH (libres de halógenos), con carácter general conforme al artículo 5.2 de esta Normativa;
 - ignífugos;
 - de doble aislamiento;
 - resistentes a 90 °C;
-- certificados con arreglo a la NEDG.
+- certificados con arreglo a la presente NEDG.
 
 Artículo 9. Colores normalizados de identificación de conductores.
 
@@ -114,7 +116,7 @@ Artículo 9. Colores normalizados de identificación de conductores.
   - Fase adicional, si existe: negro.
   - Cable de comunicación: blanco.
 2. Queda prohibido el empleo del color amarillo/verde para cualquier función distinta del conductor de protección, así como el uso de conductores azules como fase.
-3. En instalaciones trifásicas domésticas se admitirán los colores gris y negro para las fases adicionales, conforme a la NEDG.
+3. En instalaciones trifásicas domésticas se admitirán los colores gris y negro para las fases adicionales, conforme a la presente NEDG.
 
 Artículo 10. Secciones mínimas de los conductores.
 
@@ -129,7 +131,7 @@ Artículo 10. Secciones mínimas de los conductores.
   - Termo eléctrico: 4 mm².
   - Cargador de vehículo eléctrico: mínimo 10 mm².
   - Autoconsumo solar: entre 4 y 10 mm², según potencia.
-2. No se admitirán secciones inferiores a las indicadas, sin perjuicio de los valores superiores que exija la NEDG por motivos de caída de tensión, intensidad admisible o limitación de temperatura.
+2. No se admitirán secciones inferiores a las indicadas, sin perjuicio de los valores superiores que exija la presente NEDG por motivos de caída de tensión, intensidad admisible o limitación de temperatura.
 3. La caída de tensión acumulada desde el equipo de medida hasta cualquier punto de la instalación no superará el 3 % para circuitos de fuerza y el 1,5 % para circuitos de iluminación y tomas.
 4. Los conductores activos deberán estar protegidos contra sobreintensidades y sobrecargas conforme al Título IV.
 5. Queda prohibido el empalme de conductores fuera de cajas de conexión registrables y accesibles.
@@ -140,7 +142,7 @@ Será obligatorio el paso de conductor de protección (tierra) por todos los tub
 
 Artículo 12. Canalizaciones.
 
-1. Los tubos y canales protectoras serán de material no propagante de la llama y libre de halógenos.
+1. Los tubos y canales protectoras serán de material no propagante de la llama y libres de halógenos.
 2. El grado de ocupación de los tubos no superará el 60 % de su sección útil para 3 conductores y el 40 % para 4 o más.
 3. Las canalizaciones eléctricas guardarán una separación mínima de 30 cm respecto de las canalizaciones de gas, y de 50 cm de los conductos de humos y calderas.
 4. Queda prohibida la instalación de canalizaciones eléctricas por el interior de conductos destinados a la evacuación de humos o la ventilación de locales de riesgo.
@@ -179,7 +181,7 @@ Artículo 14. Puntos mínimos por estancia.
 
 Artículo 15. Circuito exclusivo de vehículos eléctricos.
 
-1. La recarga de vehículos eléctricos se efectuará siempre mediante circuito exclusivo conforme al Título X de esta Ley.
+1. La recarga de vehículos eléctricos se efectuará siempre mediante circuito exclusivo conforme al Título X de esta Normativa.
 2. Queda prohibida la recarga mediante alargadores, regletas o bases de uso general, incluso de forma ocasional.
 
 
@@ -218,7 +220,7 @@ Artículo 17. Pequeños Interruptores Automáticos.
   - Termo eléctrico: 20 A.
   - Cargador de vehículo eléctrico: entre 32 y 40 A.
   - Autoconsumo: según potencia del inversor.
-4. El calibre del PIA y la sección del conductor serán siempre coordinados conforme a la NEDG, de modo que el conductor quede protegido frente a sobrecargas y cortocircuitos.
+4. El calibre del PIA y la sección del conductor serán siempre coordinados conforme a la presente NEDG, de modo que el conductor quede protegido frente a sobrecargas y cortocircuitos.
 
 Artículo 18. Ubicación y señalización del cuadro.
 
@@ -271,10 +273,10 @@ TÍTULO VI. PUESTA A TIERRA
 
 Artículo 24. Instalación de tierra.
 
-1. Toda instalación dispondrá de una toma de tierra propia, calculada conforme a la NEDG, con resistencia de dispersión adecuada para que las tensiones de paso y de contacto no superen los valores límite fijados.
-2. El conductor de protección será continuo en toda la instalación, de sección conforme a la NEDG, con color amarillo/verde y sin interrupciones ni dispositivos de corte intercalados.
+1. Toda instalación dispondrá de una toma de tierra propia, calculada conforme a la presente NEDG, con resistencia de dispersión adecuada para que las tensiones de paso y de contacto no superen los valores límite fijados.
+2. El conductor de protección será continuo en toda la instalación, de sección conforme a la presente NEDG, con color amarillo/verde y sin interrupciones ni dispositivos de corte intercalados.
 3. Queda prohibido utilizar como electrodo de tierra las canalizaciones de agua, gas o cualquier otro servicio ajeno a la instalación eléctrica.
-4. Se instalarán bornes o barras de conexión principal y derivadas en todo punto donde la NEDG lo requiera, con accesibilidad garantizada para su inspección.
+4. Se instalarán bornes o barras de conexión principal y derivadas en todo punto donde la presente NEDG lo requiera, con accesibilidad garantizada para su inspección.
 5. La instalación de tierra será medida y verificada al menos en cada inspección periódica, documentando el resultado en el certificado correspondiente.
 
 
@@ -287,15 +289,15 @@ Artículo 25. Cuartos de baño.
   - Iluminación con grado de protección mínimo IP44.
   - Enchufes tipo F con toma de tierra.
   - Distancia mínima de 1 metro a las zonas de agua.
-  - Uso de aparatos con clase de protección adecuada conforme a la NEDG.
+  - Uso de aparatos con clase de protección adecuada conforme a la presente NEDG.
 2. Queda prohibido el uso de electrodomésticos en las zonas 0 y 1.
 3. En la zona 2 solo se instalarán aparatos protegidos y con alimentación mediante diferencial de 30 mA.
-4. Los radiadores, toalleros y estufas eléctricas de baño serán de clase II como mínimo y se instalarán conforme a las distancias de la NEDG.
+4. Los radiadores, toalleros y estufas eléctricas de baño serán de clase II como mínimo y se instalarán conforme a las distancias de la presente NEDG.
 
 Artículo 26. Cocinas.
 
 1. En las cocinas será obligatorio:
-  - Instalación de enchufes reforzados para horno, cocina eléctrica, microondas y frigorífico, cada uno en su circuito o grupo conforme a la NEDG.
+  - Instalación de enchufes reforzados para horno, cocina eléctrica, microondas y frigorífico, cada uno en su circuito o grupo conforme a la presente NEDG.
   - Cableado ignífugo obligatorio.
   - Separación de las canalizaciones eléctricas respecto de las de gas, con la distancia mínima del artículo 12.3.
 2. Las tomas de cocina estarán dotadas de tapa o sistema de protección frente a salpicaduras cuando se sitúen a menos de 1 m del fregadero, y serán IP44 en tal caso.
@@ -303,7 +305,7 @@ Artículo 26. Cocinas.
 Artículo 27. Terrazas, jardines y garajes.
 
 1. Toda toma o aparato eléctrico situado en el exterior tendrá grado de protección mínimo IP44 y estará protegido por diferencial de 30 mA.
-2. En jardines y zonas enterradas húmedas se exigirá el uso de cable de uso enterrado conforme a la NEDG, o tubo protector rígido impermeable.
+2. En jardines y zonas enterradas húmedas se exigirá el uso de cable de uso enterrado conforme a la presente NEDG, o tubo protector rígido impermeable.
 3. En garajes, la iluminación será como mínimo IP20 y las tomas IP44, con diferencial de 30 mA obligatorio.
 
 
@@ -325,7 +327,7 @@ Artículo 29. Protección en cocina y noche.
 
 1. En cocinas se instalará al menos un detector de humo adicional, con aviso sonoro en el resto de la vivienda.
 2. Se recomienda la instalación de detectores de humo interconectados y de dispositivos de corte de suministro por fuga de calor.
-3. No se admitirá la instalación de detectores de humo que no cumplan la certificación de la NEDG, ni su colocación en zonas de vapor directo.
+3. No se admitirá la instalación de detectores de humo que no cumplan la certificación de la presente NEDG, ni su colocación en zonas de vapor directo.
 
 
 
@@ -345,7 +347,7 @@ La instalación de paneles solares en viviendas tendrá carácter de recomendaci
 
 Artículo 32. Etiquetado y mínimos de eficiencia.
 
-1. Los electrodomésticos de gran consumo instalados en obra nueva de viviendas serán como mínimo de clase A de eficiencia energética, conforme a la clasificación vigente en la NEDG.
+1. Los electrodomésticos de gran consumo instalados en obra nueva de viviendas serán como mínimo de clase A de eficiencia energética, conforme a la clasificación vigente en la presente NEDG.
 2. En toda vivienda se instalará como mínimo un punto de recarga previsión conforme al Título X o las canalizaciones necesarias para su instalación futura.
 
 
@@ -365,7 +367,7 @@ Artículo 34. Requisitos de conexión a red.
 
 Toda instalación de autoconsumo con conexión a red deberá incluir:
 
-- Inversor certificado conforme a la NEDG.
+- Inversor certificado conforme a la presente NEDG.
 - Protección anti-isla, conforme a la normativa técnica del Reino, que impida la alimentación de la red ante desconexión del suministro.
 - Contador bidireccional.
 - Permiso municipal previo de la autoridad competente.
@@ -378,14 +380,14 @@ Artículo 35. Compensación de excedentes.
 Artículo 36. Baterías domésticas.
 
 1. Las baterías se instalarán en locales ventilados, secos, con temperatura controlada y fuera del alcance de personas no autorizadas.
-2. Queda prohibida la instalación de baterías en cuartos de baño, dormitorios y viviendas en general, salvo que se trate de equipos compactos certificados conforme a la NEDG para uso doméstico.
+2. Queda prohibida la instalación de baterías en cuartos de baño, dormitorios y viviendas en general, salvo que se trate de equipos compactos certificados conforme a la presente NEDG para uso doméstico.
 3. Las baterías dispondrán de sistema de gestión que impida la sobrecarga, la descarga profunda y el sobrecalentamiento.
-4. Las baterías de ión-litio llevarán sistema de protección contra incendio conforme a la NEDG y certificado de seguridad del fabricante.
+4. Las baterías de ión-litio llevarán sistema de protección contra incendio conforme a la presente NEDG y certificado de seguridad del fabricante.
 
 Artículo 37. Inspección y mantenimiento de autoconsumo.
 
 1. Las instalaciones de autoconsumo se someterán a inspección conforme al Título XIII.
-2. El mantenimiento se efectuará conforme al manual del fabricante y a la NEDG.
+2. El mantenimiento se efectuará conforme al manual del fabricante y a la presente NEDG.
 
 
 
@@ -398,7 +400,7 @@ Artículo 38. Requisitos de las instalaciones de recarga.
   - Cable de sección mínima de 10 mm².
   - PIA de entre 32 y 40 A.
   - Diferencial propio, de tipo A como mínimo y tipo B cuando el fabricante del cargador lo exija.
-  - Toma mural certificada conforme a la NEDG.
+  - Toma mural certificada conforme a la presente NEDG.
 2. Queda prohibido utilizar el enchufe doméstico tipo F para la recarga de vehículos eléctricos, incluso mediante adaptadores, alargadores o bases reforzadas.
 
 Artículo 39. Garajes.
@@ -408,22 +410,18 @@ Artículo 39. Garajes.
 3. En edificios plurifamiliares, la comunidad no podrá oponerse sin causa justificada a la instalación de puntos de recarga por parte de las personas propietarias, sin perjuicio de la responsabilidad por los daños causados.
 4. El punto de recarga en garaje tendrá como mínimo grado de protección IP44 y protección mecánica frente a impactos.
 
-
-
 TÍTULO XII. EDIFICIOS ANTIGUOS
 
 Artículo 40. Obligación de adaptación.
 
 1. Será obligatorio reformar los edificios antiguos para dotarlos de toma de tierra funcional, supere o no los 10.000 Reales de los incisos siguientes.
 2. Solo será obligatoria la reforma completa de la instalación eléctrica cuando el coste de la misma supere los 10.000 Reales.
-3. Toda intervención de sustitución parcial de conductores, bases o cuadro implicará que los nuevos elementos cumplan íntegramente esta Ley.
+3. Toda intervención de sustitución parcial de conductores, bases o cuadro implicará que los nuevos elementos cumplan íntegramente esta Normativa.
 4. Las viviendas de alquiler turístico, trasteros y garajes asociados se consideran, a los efectos de este Título, edificios antiguos si sus instalaciones no cumplen los requisitos de seguridad básicos.
 
 Artículo 41. Instalaciones históricas y catalogadas.
 
-En inmuebles catalogados, la administración competente podrá autorizar soluciones alternativas de carácter equivalente en seguridad, previo informe técnico favorable, cuando la aplicación estricta de esta Ley comprometa la protección del patrimonio.
-
-
+En inmuebles catalogados, la administración competente podrá autorizar soluciones alternativas de carácter equivalente en seguridad, previo informe técnico favorable, cuando la aplicación estricta de esta Normativa comprometa la protección del patrimonio.
 
 TÍTULO XIII. INSPECCIONES Y MANTENIMIENTO
 
@@ -456,13 +454,11 @@ Artículo 44. Obligaciones de las personas propietarias y arrendadoras.
 1. La persona propietaria de la vivienda responderá del cumplimiento de las obligaciones de inspección y mantenimiento, sin perjuicio de su repercusión conforme al contrato de arrendamiento en los términos que establezca la legislación de vivienda del Reino.
 2. En toda nueva transmisión de uso de una vivienda, la parte arrendadora entregará copia del CII vigente.
 
-
-
 TÍTULO XIV. PROFESIONALES Y CERTIFICACIÓN
 
 Artículo 45. Habilitación de instaladores.
 
-1. Toda instalación, modificación, ampliación o reparación de las instalaciones reguladas por esta Ley deberá ser ejecutada por instalador habilitado, que asumirá la responsabilidad técnica de la obra.
+1. Toda instalación, modificación, ampliación o reparación de las instalaciones reguladas por esta Normativa deberá ser ejecutada por instalador habilitado, que asumirá la responsabilidad técnica de la obra.
 2. Queda prohibida la ejecución de instalaciones por personas no habilitadas, salvo operaciones de simple mantenimiento de uso tales como sustitución de una lámpara o base de toma de corriente en condiciones idénticas.
 
 Artículo 46. Documentación de la instalación.
@@ -476,7 +472,7 @@ Artículo 46. Documentación de la instalación.
 
 Artículo 47. Garantía de la instalación.
 
-1. Las instalaciones ejecutadas conforme a esta Ley tendrán una garantía mínima de 3 años sobre la ejecución, sin perjuicio de las garantías comerciales de los materiales y aparatos.
+1. Las instalaciones ejecutadas conforme a esta Normativa tendrán una garantía mínima de 3 años sobre la ejecución, sin perjuicio de las garantías comerciales de los materiales y aparatos.
 2. En obra nueva, la garantía de la instalación no será inferior a la garantía general de la edificación prevista en la legislación del Reino.
 
 
@@ -485,7 +481,7 @@ TÍTULO XV. RÉGIMEN SANCIONADOR
 
 Artículo 48. Infracciones.
 
-Constituyen infracciones de esta Ley:
+Constituyen infracciones de esta Normativa:
 
 a. Realizar instalaciones sin certificado.
 b. Instalar enchufes sin toma de tierra.
@@ -530,9 +526,9 @@ Artículo 51. Prescripción.
 
 DISPOSICIONES ADICIONALES
 
-Primera. La NEDG se aprobará por el Gobierno en el plazo máximo de seis meses desde la entrada en vigor de esta Ley, y contendrá las especificaciones técnicas de desarrollo, los requisitos de certificación de materiales y el procedimiento de habilitación de instaladores.
+Primera. La presente Normativa constituye en sí misma la Normativa Eléctrica Doméstica de Gatolandia (NEDG), con todas sus especificaciones técnicas, sin que sea precisa norma adicional para su aplicación directa. El Gobierno podrá aprobar, en su caso, Instrucciones Técnicas Complementarias (ITC) de desarrollo, que en ningún caso podrán establecer requisitos de seguridad inferiores a los fijados en esta Normativa.
 
-Segunda. El Boletín Oficial del Reino publicará periódicamente la lista de materiales y dispositivos certificados conforme a la NEDG.
+Segunda. El Boletín Oficial del Reino publicará periódicamente la lista de materiales y dispositivos certificados conforme a la presente NEDG.
 
 Tercera. Las administraciones del Reino promoverán campañas de información ciudadana sobre seguridad eléctrica doméstica, con especial atención a los riesgos en cuartos de baño y cocinas, y a la recarga de vehículos eléctricos.
 
@@ -540,17 +536,14 @@ Cuarta. Las entidades distribuidoras de energía eléctrica quedan obligadas a c
 
 DISPOSICIÓN TRANSITORIA
 
-Única. Las instalaciones existentes a la entrada en vigor de esta Ley dispondrán de un plazo de cinco años para adaptarse a lo dispuesto en los artículos 7 (contador inteligente), 22 (toma de tierra en enchufes) y 28 (seguridad contra incendios), sin perjuicio de lo establecido en el Título XII para edificios antiguos.
+Única. Las instalaciones existentes a la entrada en vigor de esta Normativa dispondrán de un plazo de cinco años para adaptarse a lo dispuesto en los artículos 7 (contador inteligente), 22 (toma de tierra en enchufes) y 28 (seguridad contra incendios), sin perjuicio de lo establecido en el Título XII para edificios antiguos.
 
 DISPOSICIÓN DEROGATORIA
 
-Única. Quedan derogadas cuantas disposiciones de igual o inferior rango se opongan a lo dispuesto en esta Ley, y en particular toda norma que admita el ICP regulado en el artículo 7.2.
+Única. Quedan derogadas cuantas disposiciones de igual o inferior rango se opongan a lo dispuesto en esta Normativa, y en particular toda norma que admita el ICP regulado en el artículo 7.2.
 
 DISPOSICIÓN FINAL
 
-Única. Esta Ley entrará en vigor el día siguiente al de su publicación en el Boletín Oficial del Reino Democrático de Gatolandia.
-
-Dada en el Palacio de la Asamblea Popular del Reino Democrático de Gatolandia, a 4 de noviembre de 2026.
+Única. Esta Normativa entrará en vigor el día siguiente al de su publicación en el Boletín Oficial del Reino Democrático de Gatolandia.
 ---
-
 `;
