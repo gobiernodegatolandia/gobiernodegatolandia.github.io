@@ -70,7 +70,7 @@ Artículo 5. Uso de materiales. Obligatoriedad de conductores libres de halógen
 
 
 
-TÍTULO I. BASES DE TOMA DE CORRIENTE Y CONTADORES
+**TÍTULO I. BASES DE TOMA DE CORRIENTE Y CONTADORES**
 
 Artículo 6. Base y clavija de toma de corriente obligatoria.
 
