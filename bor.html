@@ -623,32 +623,68 @@
             sep.className = 'ley-sep';
             contentArea.appendChild(sep);
 
-            l.texto.split('\n').forEach((line, i) => {
-                if (!line.trim()) return;
-                const p = document.createElement('p');
-                p.textContent = line;
-                p.style.marginBottom = "18px";
+            // Renderizado con Markdown (**negrita**, # encabezados, listas,
+            // enlaces...). Los "---" internos se detectan y se quitan.
+            const esTituloLinea = t => /^(TÍTULO|CAPÍTULO|SECCIÓN|Artículo|PREÁMBULO|DISPOSICIÓN)/i.test(t.trim());
+            const MD = window.BOR_MD;
+            let secIdx = 0;
+            if (MD && typeof MD.render === 'function') {
+                MD.render(l.texto).forEach(bloque => {
+                    let el;
+                    if (bloque.tipo === 'h') {
+                        el = document.createElement('h2');
+                        el.innerHTML = bloque.html;
+                        el.style.cssText = "color:var(--primary); font-weight:800; font-size:1.25rem; margin:36px 0 14px; border-left:4px solid var(--accent); padding-left:15px; scroll-margin-top:30px;";
+                    } else if (bloque.tipo === 'ul' || bloque.tipo === 'ol') {
+                        el = document.createElement(bloque.tipo);
+                        el.innerHTML = bloque.html;
+                        el.style.cssText = "margin:0 0 18px 26px;";
+                    } else {
+                        el = document.createElement('p');
+                        el.innerHTML = bloque.html;
+                        el.style.marginBottom = "18px";
+                    }
+                    // El indice lateral usa los titulos de siempre y los "# ..."
+                    const textoPlano = el.textContent || '';
+                    if (el.tagName === 'H2' || esTituloLinea(textoPlano)) {
+                        const sid = 'section-' + (secIdx++);
+                        el.id = sid;
+                        const a = document.createElement('a');
+                        a.href = "#";
+                        a.innerHTML = `<i class="fa-solid fa-chevron-right" style="font-size:0.6rem; opacity:0.5"></i> ${textoPlano.substring(0, 35)}${textoPlano.length > 35 ? '...' : ''}`;
+                        a.onclick = (e) => {
+                            e.preventDefault();
+                            document.getElementById(sid).scrollIntoView({ behavior: 'smooth' });
+                        };
+                        indice.appendChild(a);
+                    }
+                    contentArea.appendChild(el);
+                });
+            } else {
+                // Fallback sin BOR_MD (por si leyes.js no cargara): linea a linea, en texto plano.
+                l.texto.split('\n').forEach((line, i) => {
+                    if (!line.trim() || /^\s*-{3,}\s*$/.test(line)) return;
+                    const p = document.createElement('p');
+                    p.textContent = line;
+                    p.style.marginBottom = "18px";
+                    if (esTituloLinea(line)) {
+                        const sid = 'section-' + i;
+                        p.id = sid;
+                        p.style.cssText = "color:var(--primary); font-weight:800; font-size:1.2rem; margin-top:40px; border-left:4px solid var(--accent); padding-left:15px; scroll-margin-top:30px;";
+                        const a = document.createElement('a');
+                        a.href = "#";
+                        a.innerHTML = `<i class="fa-solid fa-chevron-right" style="font-size:0.6rem; opacity:0.5"></i> ${line.substring(0, 35)}...`;
+                        a.onclick = (e) => { e.preventDefault(); document.getElementById(sid).scrollIntoView({ behavior: 'smooth' }); };
+                        indice.appendChild(a);
+                    }
+                    contentArea.appendChild(p);
+                });
+            }
 
-                if (line.startsWith('TÍTULO') || line.startsWith('CAPÍTULO') || line.startsWith('Artículo') || line.startsWith('PREÁMBULO') || line.startsWith('DISPOSICIÓN')) {
-                    const sid = 'section-' + i;
-                    p.id = sid;
-                    p.style.cssText = "color:var(--primary); font-weight:800; font-size:1.2rem; margin-top:40px; border-left:4px solid var(--accent); padding-left:15px; scroll-margin-top:30px;";
-
-                    const a = document.createElement('a');
-                    a.href = "#";
-                    a.innerHTML = `<i class="fa-solid fa-chevron-right" style="font-size:0.6rem; opacity:0.5"></i> ${line.substring(0, 35)}...`;
-                    a.onclick = (e) => {
-                        e.preventDefault();
-                        document.getElementById(sid).scrollIntoView({
-                            behavior: 'smooth'
-                        });
-                    };
-                    indice.appendChild(a);
-                }
-                contentArea.appendChild(p);
-            });
-
-            document.getElementById('historial-lista').innerHTML = (l.historial || []).map(h => `<div style="margin-bottom:8px"><i class="fa-solid fa-circle-dot" style="font-size:0.5rem"></i> ${h}</div>`).join('');
+            document.getElementById('historial-lista').innerHTML = (l.historial || []).map(h => {
+                const hhtml = (window.BOR_MD && window.BOR_MD.inline) ? window.BOR_MD.inline(h) : h.replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));
+                return `<div style="margin-bottom:8px"><i class="fa-solid fa-circle-dot" style="font-size:0.5rem"></i> ${hhtml}</div>`;
+            }).join('');
 
             modal.classList.add('activo');
             document.getElementById('modal-scroll-area').scrollTop = 0;
@@ -662,9 +698,13 @@
         // Se usa al copiar y al descargar, para que el título siempre acompañe al texto.
         function textoCompleto() {
             if (!leyActual) return textoOriginal;
+            // Sin marcas de markdown ni "---": texto limpio para papel/portapapeles.
+            const cuerpo = (window.BOR_MD && window.BOR_MD.plano)
+                ? window.BOR_MD.plano(textoOriginal)
+                : textoOriginal;
             const cabecera = [leyActual.titulo];
             if (leyActual.meta) cabecera.push(leyActual.meta);
-            return cabecera.join('\n') + '\n\n' + textoOriginal;
+            return cabecera.join('\n') + '\n\n' + cuerpo;
         }
 
         // Nombre de archivo a partir del título de la ley (sin caracteres inválidos).

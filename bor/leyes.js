@@ -4,10 +4,11 @@
 
    NO hace falta editar este archivo para publicar una ley nueva.
    Basta con crear un archivo en /bor/leyes/<id>.js con este
-   formato (sin corchetes, sin comillas alrededor del texto):
+   formato (sin corchetes, sin comillas alrededor del texto y
+   SIN depender de los "---", que ahora son opcionales):
 
    ------------------------------------------------------------
-   ---
+   `
    id: mi-nueva-ley
    titulo: "Ley Organica de Ejemplo"
    meta: "BOR no 020 · 01/01/2027 · Asamblea Nacional"
@@ -19,8 +20,13 @@
      Cada linea es un parrafo. Las lineas que empiezan por
      TITULO, CAPITULO, Articulo, PREAMBULO o DISPOSICION
      generan el indice automaticamente.
-   ---
+   `;
    ------------------------------------------------------------
+
+   MARKDOWN en el texto: se admiten **negrita**, *cursiva*,
+   \`codigo\`, [enlaces](https://...), encabezados "# ...", listas
+   "- ..." / "1. ..." y separadores "---" (estos ultimos se
+   detectan dentro del texto y se QUITAN al mostrar/copiar).
 
    El navegador lee automaticamente la carpeta /bor/leyes/ y
    publica todo lo que encuentre en ella.
@@ -44,44 +50,140 @@ function fetchSinCache(u) {
     });
 }
 
+// ------------------------------------------------------------
+// MARKDOWN: las leyes admiten **negrita**, *cursiva*, `codigo`,
+// [texto](url), listas con "- ", encabezados "#..######", saltos
+// horizontales "---" (se quitan) y parrafos separados por linea en
+// blanco. Esto convierte ese markdown a HTML seguro (todo el texto
+// va escapado antes de insertar cualquier etiqueta).
+// ------------------------------------------------------------
+function escapaHTML(s) {
+    return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function mdInline(s) {
+    var t = escapaHTML(s);
+    t = t.replace(/`([^`]+)`/g, '<code>$1</code>');
+    t = t.replace(/\*\*([^*]+?)\*\*/g, '<strong>$1</strong>');
+    t = t.replace(/__([^_]+?)__/g, '<strong>$1</strong>');
+    t = t.replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, '$1<em>$2</em>');
+    t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, txt, url) {
+        if (!/^(https?:\/\/|#|\/)/i.test(url)) return txt;
+        return '<a href="' + url + '" target="_blank" rel="noopener">' + txt + '</a>';
+    });
+    return t;
+}
+function esSeparadorMD(l) {
+    return /^\s{0,3}(?:([-*_])\s*)(?:\1\s*){2,}$/.test(l);
+}
+function esEncabezadoMD(l) {
+    return /^\s{0,3}#{1,6}\s+\S/.test(l);
+}
+function esListaMD(l) {
+    return /^\s*[-*+]\s+\S/.test(l) || /^\s*\d+[.)]\s+\S/.test(l);
+}
+// Divide el texto en bloques (encabezado / lista / parrafo), quitando
+// los separadores "---" que aparezcan dentro del texto de la ley.
+function mdABloques(texto) {
+    var lineas = String(texto || '').replace(/\r/g, '').split('\n');
+    var bloques = [], cur = [], tipo = null;
+    function flush() {
+        if (!cur.length) return;
+        bloques.push({ tipo: tipo, lineas: cur.slice() });
+        cur = []; tipo = null;
+    }
+    for (var i = 0; i < lineas.length; i++) {
+        var l = lineas[i];
+        if (!l.trim()) { flush(); continue; }
+        if (esSeparadorMD(l)) { flush(); continue; }   // "---" dentro del texto: se quita
+        var t = esEncabezadoMD(l) ? 'h' : (esListaMD(l) ? 'li' : 'p');
+        if (tipo && tipo !== t) flush();
+        tipo = t;
+        cur.push(l);
+    }
+    flush();
+    return bloques;
+}
+// Devuelve [{tipo:'h'|'p'|'ul'|'ol', html:'...'}] listo para innerHTML.
+function renderMarkdown(texto) {
+    var out = [];
+    mdABloques(texto).forEach(function (b) {
+        if (b.tipo === 'h') {
+            var h = b.lineas.map(function (l) { return l.replace(/^\s*#{1,6}\s+/, ''); }).join(' ');
+            out.push({ tipo: 'h', html: mdInline(h) });
+        } else if (b.tipo === 'li') {
+            var ord = /^\s*\d+[.)]\s+/.test(b.lineas[0]);
+            var items = b.lineas.map(function (l) {
+                return '<li>' + mdInline(l.replace(/^\s*(?:[-*+]|\d+[.)])\s+/, '')) + '</li>';
+            }).join('');
+            out.push({ tipo: ord ? 'ol' : 'ul', html: items });
+        } else {
+            out.push({ tipo: 'p', html: mdInline(b.lineas.join(' ').trim()) });
+        }
+    });
+    return out;
+}
+// Version en texto plano del markdown (para copiar / descargar / imprimir):
+// sin etiquetas ni marcas, y con los "---" eliminados.
+function quitarMarkdown(texto) {
+    return String(texto || '')
+        .split('\n')
+        .filter(function (l) { return !esSeparadorMD(l); })
+        .join('\n')
+        .replace(/\*\*([^*]+?)\*\*/g, '$1')
+        .replace(/__([^_]+?)__/g, '$1')
+        .replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, '$1$2')
+        .replace(/`([^`]+)`/g, '$1')
+        .replace(/\[([^\]]+)\]\(([^)]*)\)/g, '$1')
+        .replace(/^\s{0,3}#{1,6}\s+/gm, '')
+        .replace(/[ \t]+$/gm, '');
+}
+
 // Parser minimo del formato "ficha" (claves simples + bloque de texto).
+// YA NO depende de los "---": la ficha empieza en la primera clave
+// (id:, titulo:, texto:...) al margen izquierdo y termina al acabar el
+// archivo. Los "---" que haya DENTRO del texto de la ley no rompen nada:
+// se conservan en bruto y se quitan al renderizar/copiar/descargar.
 function parseLeyFile(raw, nombreArchivo) {
     // El archivo puede venir envuelto en una plantilla `...` (para que
-    // tambien sea un .js valido) → se extrae su contenido primero.
-    const unido = raw.replace(/^/, '').trim();
-    const m = unido.match(/^[`'"]([\s\S]*?)[`'"]\s*;?\s*$/);
-    return parseContenido(m ? m[1] : raw, nombreArchivo);
+    // tambien sea un .js valido) -> se extrae su contenido primero.
+    var unido = String(raw || '').replace(/^/, '').trim();
+    var mEnv = unido.match(/^([`'"])([\s\S]*?)\1\s*;?\s*$/);
+    var contenido = mEnv ? mEnv[2] : unido;
+    return parseContenido(contenido, nombreArchivo);
 }
 
 function parseContenido(contenido, nombreArchivo) {
-    let lineas = contenido.replace(/^/, '').replace(/\r/g, '').split('\n');
+    var lineas = String(contenido || '').replace(/^/, '').replace(/\r/g, '').split('\n');
+    var reClave = /^([A-Za-zÁÉÍÓÚÑáéíóúñ_][A-Za-z0-9ÁÉÍÓÚÑáéíóúñ_-]*)\s*:(.*)$/;
 
-    // Saltar el preambulo hasta el primer separador "---"
-    const inicio = lineas.findIndex(l => l.trim() === '---');
-    if (inicio >= 0) {
-        lineas = lineas.slice(inicio + 1);
-        const fin = lineas.findIndex(l => l.trim() === '---');
-        if (fin >= 0) lineas = lineas.slice(0, fin);
+    // Ignorar preambulo/comentarios hasta la primera clave de ficha.
+    var inicio = -1;
+    for (var k = 0; k < lineas.length; k++) {
+        if (reClave.test(lineas[k])) { inicio = k; break; }
     }
+    if (inicio > 0) lineas = lineas.slice(inicio);
 
-    const ley = { id: '', titulo: '', meta: '', estado: 'Vigente', historial: [], texto: '' };
-    const limpiar = s => s.trim().replace(/^["'](.*)["']$/, '$1');
+    var ley = { id: '', titulo: '', meta: '', estado: 'Vigente', historial: [], texto: '' };
+    var limpiar = function (s) { return String(s || '').trim().replace(/^["'](.*)["']$/, '$1'); };
 
-    for (let i = 0; i < lineas.length; i++) {
-        const m = lineas[i].match(/^\s*([A-Za-zÁÉÍÓÚÑáéíóúñ_]+)\s*:\s*(.*)$/);
+    for (var i = 0; i < lineas.length; i++) {
+        var m = lineas[i].match(reClave);
         if (!m) continue;
-        const clave = m[1].toLowerCase();
-        const valor = m[2].trim();
+        var clave = m[1].toLowerCase();
+        var valor = (m[2] || '').trim();
 
         if (clave === 'texto') {
-            // Bloque literal: "texto: |-" seguido de lineas sangradas.
-            const cuerpo = [];
+            // Bloque literal: "texto: |-" (o "texto:") seguido de lineas.
+            var cuerpo = [];
             while (i + 1 < lineas.length) {
-                const sig = lineas[i + 1];
-                if (/^[A-Za-zÁÉÍÓÚÑáéíóúñ_]+\s*:/.test(sig)) break; // otra clave al margen izquierdo
+                var sig = lineas[i + 1];
+                if (reClave.test(sig)) break;          // otra clave al margen izquierdo
                 cuerpo.push(sig.startsWith('  ') ? sig.slice(2) : sig);
                 i++;
             }
+            // Los "---" internos NO se tocan aqui: se quitan al renderizar.
             ley.texto = cuerpo.join('\n').replace(/\s+$/, '');
         } else if (clave === 'historial') {
             while (i + 1 < lineas.length && /^\s*-\s+/.test(lineas[i + 1])) {
@@ -209,3 +311,18 @@ publicarLeyes().then(() => {
         else iniciarVigilanteLeyes();
     }
 });
+
+// ------------------------------------------------------------
+// API publica del renderizado markdown (la usa bor.html):
+//   window.BOR_MD.render(texto)      -> [{tipo:'h'|'p'|'ul'|'ol', html}]
+//   window.BOR_MD.plano(texto)       -> texto limpio (copiar/descargar/imprimir)
+//   window.BOR_MD.inline(s)          -> HTML en linea (historial, etc.)
+// ------------------------------------------------------------
+if (typeof window !== 'undefined') {
+    window.BOR_MD = {
+        render: renderMarkdown,
+        plano: quitarMarkdown,
+        inline: mdInline,
+        escapa: escapaHTML
+    };
+}
