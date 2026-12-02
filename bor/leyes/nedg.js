@@ -8,17 +8,17 @@ historial:
   - 09/06/2026 · Publicación iniciar (BOR nº 010)
   - 09/07/2026 · Entrada en vigor
 texto: |-
-PREÁMBULO
+PREÁMBULO 
 
-La instalación eléctrica doméstica es un elemento esencial para la vida cotidiana de las ciudadanas y ciudadanos del Reino Democrático de Gatolandia, cuya seguridad, fiabilidad y eficiencia constituyen un interés general cuya protección compete a los poderes públicos.
+La instalación eléctrica doméstica es un elemento esencial para la vida cotidiana de las ciudadanas y ciudadanos del Reino Democrático de Gatolandia, cuya seguridad, fiabilidad y eficiencia constituyen un interés general cuya protección compete a los poderes públicos. 
 
-Las sucesivas transformaciones tecnológicas —la generalización del autoconsumo fotovoltaico, la irrupción del vehículo eléctrico y la digitalización de los contadores— exigen un marco normativo moderno, exigente y adaptado a la realidad del siglo XXI, que garantice al mismo tiempo la protección de las personas frente al riesgo eléctrico y el impulso de una transición energética ordenada.
+Las sucesivas transformaciones tecnológicas —la generalización del autoconsumo fotovoltaico, la irrupción del vehículo eléctrico y la digitalización de los contadores— exigen un marco reglamentario moderno, exigente y adaptado a la realidad del siglo XXI, que garantice al mismo tiempo la protección de las personas frente al riesgo eléctrico y el impulso de una transición energética ordenada. 
 
-Los siniestros de origen eléctrico en el hogar, en su mayoría evitables mediante instalaciones correctas, materiales adecuados y mantenimiento periódico, justifican un nivel de protección elevado y uniforme en todo el territorio del Reino, sin distinción entre espacios públicos y privados.
+Los siniestros de origen eléctrico en el hogar, en su mayoría evitables mediante instalaciones correctas, materiales adecuados y mantenimiento periódico, justifican un nivel de protección elevado, uniforme y de obligado cumplimiento en todo el territorio del Reino, sin distinción entre espacios públicos y privados. 
 
-Por ello, con arreglo a las facultades conferidas por la Constitución del Reino Democrático de Gatolandia, el Gobierno presenta a la Asamblea Popular la siguiente,
+En virtud de la habilitación legal conferida por la Asamblea Nacional a través de la Ley de Servicios Eléctricos, que faculta al Ejecutivo para dictar las disposiciones técnicas reglamentarias necesarias para su desarrollo y ejecución, el Gobierno del Reino Democrático de Gatolandia aprueba la presente 
 
-LEY
+NORMATIVA ELÉCTRICA DOMÉSTICA DE GATOLANDIA (NEDG)
 
 
 
@@ -26,15 +26,15 @@ TÍTULO PRELIMINAR. DISPOSICIONES GENERALES
 
 Artículo 1. Objeto y ámbito de aplicación.
 
-1. Esta Ley tiene por objeto regular las instalaciones eléctricas de uso doméstico en el Reino Democrático de Gatolandia, comprendiendo su diseño, cálculo, ejecución, verificación, puesta en servicio, modificación, ampliación, mantenimiento, inspección, certificación y explotación.
+1. Esta Normativa tiene por objeto regular las instalaciones eléctricas de uso doméstico en el Reino Democrático de Gatolandia, comprendiendo su diseño, cálculo, ejecución, verificación, puesta en servicio, modificación, ampliación, mantenimiento, inspección, certificación y explotación.
 2. Será de aplicación a toda vivienda, ya sea unifamiliar, plurifamiliar o destinada a residencia temporal, incluidas sus zonas comunes asociadas y las instalaciones de autoconsumo y de recarga de vehículos eléctricos vinculadas a ellas, tanto en espacios públicos como en lugares privados.
-3. Quedan excluidas del ámbito de esta Ley las instalaciones industriales y de servicios, que se regirán por su normativa específica, sin perjuicio de la aplicación subsidiaria de esta Ley cuando así lo disponga su normativa propia.
+3. Quedan excluidas del ámbito de esta Normativa las instalaciones industriales y de servicios, que se regirán por su normativa específica, sin perjuicio de la aplicación subsidiaria de esta Normativa cuando así lo disponga su normativa propia.
 
 Artículo 2. Definiciones.
 
-A los efectos de esta Ley, se entiende por:
+A los efectos de esta Normativa, se entiende por:
 
-- NEDG: Normativa Eléctrica Doméstica de Gatolandia. La presente Ley constituye en sí misma la NEDG, con todas sus especificaciones técnicas, y sus remisiones internas a la NEDG se entenderán hechas a sus propios preceptos. Las disposiciones que la desarrollen tendrán el carácter de Instrucciones Técnicas Complementarias (ITC) y no podrán establecer requisitos inferiores a los de esta Ley.
+- NEDG: Normativa Eléctrica Doméstica de Gatolandia. La presente Normativa constituye en sí misma la NEDG, con todas sus especificaciones técnicas, y sus remisiones internas a la NEDG se entenderán hechas a sus propios preceptos. Las disposiciones que la desarrollen tendrán el carácter de Instrucciones Técnicas Complementarias (ITC) y no podrán establecer requisitos inferiores a los de esta Normativa.
 - IGA: Interruptor General Automático del cuadro eléctrico doméstico.
 - ID: Interruptor Diferencial.
 - PIA: Pequeño Interruptor Automático de protección de circuito.
@@ -46,8 +46,8 @@ A los efectos de esta Ley, se entiende por:
 - Circuito: conjunto de conductores y componentes alimentados desde un mismo PIA y protegidos por él.
 - Zona de baño: volumen delimitado alrededor de la ducha, bañera o lavabo, clasificado en zonas 0, 1 y 2 conforme a la presente NEDG.
 - Autoconsumo: consumo por parte de una persona usuaria de energía eléctrica producida en su propia instalación, con o sin excedentes.
-- Instalador habilitado: persona física o jurídica autorizada conforme al artículo 51 de esta Ley.
-- Boletín de Instalación Eléctrica (BIE): documento expedido por instalador habilitado que acredita la ejecución o modificación conforme a esta Ley.
+- Instalador habilitado: persona física o jurídica autorizada conforme al artículo 51 de esta Normativa.
+- Boletín de Instalación Eléctrica (BIE): documento expedido por instalador habilitado que acredita la ejecución o modificación conforme a esta Normativa.
 - Certificado de Instalación Individual (CII): documento suscrito por instalador habilitado que acredita la verificación de la instalación.
 
 Artículo 3. Características generales de la tensión de suministro.
@@ -60,13 +60,13 @@ Artículo 4. Obligatoriedad general de seguridad.
 
 1. Toda instalación eléctrica doméstica deberá proyectarse y ejecutarse de forma que no presente riesgo de daño a las personas ni a los bienes, ni produzca perturbaciones en otras instalaciones o equipos.
 2. La responsabilidad por los daños derivados de una instalación defectuosa corresponderá a quien la ejecute, mantenga o explote, conforme a la legislación civil y penal aplicable.
-3. La mera conformidad formal con los mínimos de esta Ley no eximirá de la obligación de adoptar toda medida razonable para garantizar la seguridad efectiva de la instalación.
+3. La mera conformidad formal con los mínimos de esta Normativa no eximirá de la obligación de adoptar toda medida razonable para garantizar la seguridad efectiva de la instalación.
 
 Artículo 5. Uso de materiales. Obligatoriedad de conductores libres de halógenos.
 
-1. Todos los materiales, aparatos y componentes empleados en las instalaciones reguladas por esta Ley deberán estar certificados conforme a la presente NEDG y disponer de marcado de conformidad.
+1. Todos los materiales, aparatos y componentes empleados en las instalaciones reguladas por esta Normativa deberán estar certificados conforme a la presente NEDG y disponer de marcado de conformidad.
 2. Los cables y conductores libres de sustancias halogenadas (LSZH) tendrán carácter obligatorio en todas las instalaciones y en todos los emplazamientos, públicos o privados, incluidos viviendas, garajes, trasteros, cuartos técnicos, jardines y cualquier otro lugar de uso doméstico o comunitario.
-3. Queda prohibida la comercialización, instalación y utilización de cables con cubiertas halogenadas en las instalaciones reguladas por esta Ley.
+3. Queda prohibida la comercialización, instalación y utilización de cables con cubiertas halogenadas en las instalaciones reguladas por esta Normativa.
 
 
 
@@ -101,7 +101,7 @@ Artículo 8. Tipos de cable.
 
 Todos los cables empleados en instalaciones domésticas deberán ser:
 
-- LSZH (libres de halógenos), con carácter general conforme al artículo 5.2 de esta Ley;
+- LSZH (libres de halógenos), con carácter general conforme al artículo 5.2 de esta Normativa;
 - ignífugos;
 - de doble aislamiento;
 - resistentes a 90 °C;
@@ -181,7 +181,7 @@ Artículo 14. Puntos mínimos por estancia.
 
 Artículo 15. Circuito exclusivo de vehículos eléctricos.
 
-1. La recarga de vehículos eléctricos se efectuará siempre mediante circuito exclusivo conforme al Título X de esta Ley.
+1. La recarga de vehículos eléctricos se efectuará siempre mediante circuito exclusivo conforme al Título X de esta Normativa.
 2. Queda prohibida la recarga mediante alargadores, regletas o bases de uso general, incluso de forma ocasional.
 
 
@@ -416,12 +416,12 @@ Artículo 40. Obligación de adaptación.
 
 1. Será obligatorio reformar los edificios antiguos para dotarlos de toma de tierra funcional, supere o no los 10.000 Reales de los incisos siguientes.
 2. Solo será obligatoria la reforma completa de la instalación eléctrica cuando el coste de la misma supere los 10.000 Reales.
-3. Toda intervención de sustitución parcial de conductores, bases o cuadro implicará que los nuevos elementos cumplan íntegramente esta Ley.
+3. Toda intervención de sustitución parcial de conductores, bases o cuadro implicará que los nuevos elementos cumplan íntegramente esta Normativa.
 4. Las viviendas de alquiler turístico, trasteros y garajes asociados se consideran, a los efectos de este Título, edificios antiguos si sus instalaciones no cumplen los requisitos de seguridad básicos.
 
 Artículo 41. Instalaciones históricas y catalogadas.
 
-En inmuebles catalogados, la administración competente podrá autorizar soluciones alternativas de carácter equivalente en seguridad, previo informe técnico favorable, cuando la aplicación estricta de esta Ley comprometa la protección del patrimonio.
+En inmuebles catalogados, la administración competente podrá autorizar soluciones alternativas de carácter equivalente en seguridad, previo informe técnico favorable, cuando la aplicación estricta de esta Normativa comprometa la protección del patrimonio.
 
 TÍTULO XIII. INSPECCIONES Y MANTENIMIENTO
 
@@ -458,7 +458,7 @@ TÍTULO XIV. PROFESIONALES Y CERTIFICACIÓN
 
 Artículo 45. Habilitación de instaladores.
 
-1. Toda instalación, modificación, ampliación o reparación de las instalaciones reguladas por esta Ley deberá ser ejecutada por instalador habilitado, que asumirá la responsabilidad técnica de la obra.
+1. Toda instalación, modificación, ampliación o reparación de las instalaciones reguladas por esta Normativa deberá ser ejecutada por instalador habilitado, que asumirá la responsabilidad técnica de la obra.
 2. Queda prohibida la ejecución de instalaciones por personas no habilitadas, salvo operaciones de simple mantenimiento de uso tales como sustitución de una lámpara o base de toma de corriente en condiciones idénticas.
 
 Artículo 46. Documentación de la instalación.
@@ -472,7 +472,7 @@ Artículo 46. Documentación de la instalación.
 
 Artículo 47. Garantía de la instalación.
 
-1. Las instalaciones ejecutadas conforme a esta Ley tendrán una garantía mínima de 3 años sobre la ejecución, sin perjuicio de las garantías comerciales de los materiales y aparatos.
+1. Las instalaciones ejecutadas conforme a esta Normativa tendrán una garantía mínima de 3 años sobre la ejecución, sin perjuicio de las garantías comerciales de los materiales y aparatos.
 2. En obra nueva, la garantía de la instalación no será inferior a la garantía general de la edificación prevista en la legislación del Reino.
 
 
@@ -481,7 +481,7 @@ TÍTULO XV. RÉGIMEN SANCIONADOR
 
 Artículo 48. Infracciones.
 
-Constituyen infracciones de esta Ley:
+Constituyen infracciones de esta Normativa:
 
 a. Realizar instalaciones sin certificado.
 b. Instalar enchufes sin toma de tierra.
@@ -526,7 +526,7 @@ Artículo 51. Prescripción.
 
 DISPOSICIONES ADICIONALES
 
-Primera. La presente Ley constituye en sí misma la Normativa Eléctrica Doméstica de Gatolandia (NEDG), con todas sus especificaciones técnicas, sin que sea precisa norma adicional para su aplicación directa. El Gobierno podrá aprobar, en su caso, Instrucciones Técnicas Complementarias (ITC) de desarrollo, que en ningún caso podrán establecer requisitos de seguridad inferiores a los fijados en esta Ley.
+Primera. La presente Normativa constituye en sí misma la Normativa Eléctrica Doméstica de Gatolandia (NEDG), con todas sus especificaciones técnicas, sin que sea precisa norma adicional para su aplicación directa. El Gobierno podrá aprobar, en su caso, Instrucciones Técnicas Complementarias (ITC) de desarrollo, que en ningún caso podrán establecer requisitos de seguridad inferiores a los fijados en esta Normativa.
 
 Segunda. El Boletín Oficial del Reino publicará periódicamente la lista de materiales y dispositivos certificados conforme a la presente NEDG.
 
@@ -536,14 +536,14 @@ Cuarta. Las entidades distribuidoras de energía eléctrica quedan obligadas a c
 
 DISPOSICIÓN TRANSITORIA
 
-Única. Las instalaciones existentes a la entrada en vigor de esta Ley dispondrán de un plazo de cinco años para adaptarse a lo dispuesto en los artículos 7 (contador inteligente), 22 (toma de tierra en enchufes) y 28 (seguridad contra incendios), sin perjuicio de lo establecido en el Título XII para edificios antiguos.
+Única. Las instalaciones existentes a la entrada en vigor de esta Normativa dispondrán de un plazo de cinco años para adaptarse a lo dispuesto en los artículos 7 (contador inteligente), 22 (toma de tierra en enchufes) y 28 (seguridad contra incendios), sin perjuicio de lo establecido en el Título XII para edificios antiguos.
 
 DISPOSICIÓN DEROGATORIA
 
-Única. Quedan derogadas cuantas disposiciones de igual o inferior rango se opongan a lo dispuesto en esta Ley, y en particular toda norma que admita el ICP regulado en el artículo 7.2.
+Única. Quedan derogadas cuantas disposiciones de igual o inferior rango se opongan a lo dispuesto en esta Normativa, y en particular toda norma que admita el ICP regulado en el artículo 7.2.
 
 DISPOSICIÓN FINAL
 
-Única. Esta Ley entrará en vigor el día siguiente al de su publicación en el Boletín Oficial del Reino Democrático de Gatolandia.
+Única. Esta Normativa entrará en vigor el día siguiente al de su publicación en el Boletín Oficial del Reino Democrático de Gatolandia.
 ---
 `;
