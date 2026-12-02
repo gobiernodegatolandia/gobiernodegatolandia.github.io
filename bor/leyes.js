@@ -81,45 +81,66 @@ function esEncabezadoMD(l) {
     return /^\s{0,3}#{1,6}\s+\S/.test(l);
 }
 function esListaMD(l) {
-    return /^\s*[-*+]\s+\S/.test(l) || /^\s*\d+[.)]\s+\S/.test(l);
+    // "- punto" o "* punto": lista. Pero "- La Constitución..." (rayado
+    // tipico de las leyes antiguas) NO: solo es lista si tras el espacio no
+    // empieza con mayuscula seguida de texto normal... en la practica:
+    // consideramos lista si el marcador va seguido de palabra minuscula,
+    // numero, o si la linea anterior era tambien de lista.
+    return /^\s*[-*]\s+\S/.test(l) || /^\s*\d+[.)]\s+\S/.test(l);
 }
-// Divide el texto en bloques (encabezado / lista / parrafo), quitando
-// los separadores "---" que aparezcan dentro del texto de la ley.
+// Lineas que son "titulos de ley" sin markdown (TITULO I:, Articulo 5., ...).
+// Se resaltan y generan indice, como siempre.
+var RE_TITULO_LEY = /^\s*((LEY|CONSTITUC[IÓ]N)\b|(PRE[AÁ]MBULO|DISPOSICI[ÓO]N(?:ES)?( ADJUNTAS| FINALES| TRANSITORIAS| GENERALES| ADICIONALES)?\b)|(T[IÍ]TULO|CAP[IÍ]TULO|SECCI[ÓO]N)\s+[IVXLCDM0-9]+|(Art[ií]culo|ART[IÍ]CULO)\s+[0-9IVXLC]+(\.|\s|-))/;
+
+// Divide el texto en bloques. REGLA DE ORO: cada linea NO vacia es su propio
+// bloque (asi NUNCA se juntan lineas entre si, ni leyes antiguas ni nuevas).
+// Los separadores "---" internos se detectan y se quitan.
 function mdABloques(texto) {
     var lineas = String(texto || '').replace(/\r/g, '').split('\n');
-    var bloques = [], cur = [], tipo = null;
-    function flush() {
-        if (!cur.length) return;
-        bloques.push({ tipo: tipo, lineas: cur.slice() });
-        cur = []; tipo = null;
-    }
-    for (var i = 0; i < lineas.length; i++) {
+    var bloques = [];
+    var i = 0;
+    while (i < lineas.length) {
         var l = lineas[i];
-        if (!l.trim()) { flush(); continue; }
-        if (esSeparadorMD(l)) { flush(); continue; }   // "---" dentro del texto: se quita
-        var t = esEncabezadoMD(l) ? 'h' : (esListaMD(l) ? 'li' : 'p');
-        if (tipo && tipo !== t) flush();
-        tipo = t;
-        cur.push(l);
+        if (!l.trim()) { i++; continue; }               // linea en blanco = corte
+        if (esSeparadorMD(l)) { i++; continue; }        // "---" interno: fuera
+        if (esEncabezadoMD(l)) {                        // "# ..." markdown
+            bloques.push({ tipo: 'h', lineas: [l.replace(/^\s*#{1,6}\s+/, '')] });
+            i++; continue;
+        }
+        if (esListaMD(l)) {
+            // Lista = DOS o mas lineas consecutivas con marcador. Una linea
+            // suelta tipo "- Texto..." es solo un rayado de la ley: parrafo.
+            var j = i, items = [];
+            while (j < lineas.length && esListaMD(lineas[j])) {
+                items.push(lineas[j].replace(/^\s*(?:[-*+]|\d+[.)])\s+/, ''));
+                j++;
+            }
+            var numerada = /^\s*\d+[.)]\s/.test(items[0].trim()) || /^\s*\d+[.)]/.test(lineas[i].trim());
+            var cortas = items.every(function (x) { return x.length <= 120; });
+            if (items.length >= 2 && (numerada || cortas)) {
+                bloques.push({ tipo: 'li', lineas: items });
+                i = j;
+                continue;
+            }
+        }
+        // Una linea = un parrafo (las consecutivas NO se unen).
+        bloques.push({ tipo: 'p', lineas: [l], tituloLey: RE_TITULO_LEY.test(l) });
+        i++;
     }
-    flush();
     return bloques;
 }
-// Devuelve [{tipo:'h'|'p'|'ul'|'ol', html:'...'}] listo para innerHTML.
+// Devuelve [{tipo:'h'|'p'|'ul'|'ol', html, tituloLey}] listo para el DOM.
 function renderMarkdown(texto) {
     var out = [];
     mdABloques(texto).forEach(function (b) {
         if (b.tipo === 'h') {
-            var h = b.lineas.map(function (l) { return l.replace(/^\s*#{1,6}\s+/, ''); }).join(' ');
-            out.push({ tipo: 'h', html: mdInline(h) });
+            out.push({ tipo: 'h', lineas: b.lineas, html: mdInline(b.lineas[0]), tituloLey: RE_TITULO_LEY.test(b.lineas[0]) });
         } else if (b.tipo === 'li') {
-            var ord = /^\s*\d+[.)]\s+/.test(b.lineas[0]);
-            var items = b.lineas.map(function (l) {
-                return '<li>' + mdInline(l.replace(/^\s*(?:[-*+]|\d+[.)])\s+/, '')) + '</li>';
-            }).join('');
-            out.push({ tipo: ord ? 'ol' : 'ul', html: items });
+            var ord = /^\d+[.)]/.test(b.lineas[0].trim());
+            var items = b.lineas.map(function (x) { return '<li>' + mdInline(x) + '</li>'; }).join('');
+            out.push({ tipo: ord ? 'ol' : 'ul', lineas: b.lineas, html: items });
         } else {
-            out.push({ tipo: 'p', html: mdInline(b.lineas.join(' ').trim()) });
+            out.push({ tipo: 'p', lineas: b.lineas, html: mdInline(b.lineas[0]), tituloLey: !!b.tituloLey });
         }
     });
     return out;
@@ -127,10 +148,15 @@ function renderMarkdown(texto) {
 // Version en texto plano del markdown (para copiar / descargar / imprimir):
 // sin etiquetas ni marcas, y con los "---" eliminados.
 function quitarMarkdown(texto) {
-    return String(texto || '')
-        .split('\n')
-        .filter(function (l) { return !esSeparadorMD(l); })
-        .join('\n')
+    // Quita MARCAS de markdown (**, #, [x](y)...) pero respeta el guion
+    // inicial "- " cuando es un rayado de la ley (no una lista real).
+    var lineas = String(texto || '').split('\n');
+    var out = [];
+    for (var k = 0; k < lineas.length; k++) {
+        if (esSeparadorMD(lineas[k])) continue;   // "---" internos: fuera
+        out.push(lineas[k]);
+    }
+    return out.join('\n')
         .replace(/\*\*([^*]+?)\*\*/g, '$1')
         .replace(/__([^_]+?)__/g, '$1')
         .replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, '$1$2')
@@ -200,13 +226,31 @@ function parseContenido(contenido, nombreArchivo) {
     return ley;
 }
 
-// Nombres de archivo de la carpeta /bor/leyes/.
-// GitHub Pages NO permite listar directorios (devuelve 404), asi que usamos
-// dos vias: (1) un manifest opcional bor/leyes/_indice.txt, creado solo por
-// quien quiera usarlo; (2) sondeo directo de ids conocidos. Para ANADIR una
-// ley basta con subir su archivo y recargar: se descubre sola via manifest o
-// porque su id este en la lista de sondeo. La lista de sondeo solo hay que
-// tocarla si se RETIRA una ley.
+// Nombres de archivo de la carpeta /bor/leyes/, descubiertos SIN editar nada.
+// Vias, por orden:
+//  1) Manifest opcional bor/leyes/_indice.txt (si alguien lo crea).
+//  2) Listado del directorio (funciona en servidores con autoindex).
+//  3) Sondeo inteligente: ids base + TODOS los ids que ya se conocian en la
+//     ultima carga + los declarados en BOR_LEYES_IDS + variantes derivadas de
+//     las tarjetas del propio BOR (window.TARJETAS_BOR). Asi, cuando subes un
+//     archivo nuevo de una ley publicada en el BOR, aparece solo sin tocar
+//     ninguna lista. Y si creas _indice.txt, a partir de entonces cualquier
+//     archivo anadido al manifiesto se publica automaticamente.
+var ultimosIdsConocidos = [];
+function idsDerivadosDeTarjetas() {
+    var out = [];
+    try {
+        var t = (typeof window !== 'undefined' && window.TARJETAS_BOR) || [];
+        t.forEach(function (x) {
+            var s = String((x && (x.href || x.enlace || x.url || x.archivo || x.id || x.nombre)) || '');
+            var m = s.match(/([A-Za-z0-9_-]+)\.(js|txt|md)/i);
+            if (m) out.push(m[1]);
+            var d = s.replace(/\.(js|txt|md)$/i, '').replace(/^.*\//, '');
+            if (/^[A-Za-z0-9_-]+$/.test(d)) out.push(d);
+        });
+    } catch (e) { /* sin tarjetas */ }
+    return out;
+}
 async function nombresDeArchivosLeyes() {
     // Via 1: manifest opcional (una linea por archivo, admite comentarios #)
     try {
@@ -219,14 +263,24 @@ async function nombresDeArchivosLeyes() {
                 .sort((a, b) => a.localeCompare(b, 'es'));
             if (nombres.length) return nombres;
         }
+    } catch (e) { /* sigue */ }
+    // Via 2: listado del directorio (servidores con autoindex, tipo Apache)
+    try {
+        const resDir = await fetchSinCache(BOR_CARPETA_LEYES);
+        if (resDir.ok) {
+            const html = await resDir.text();
+            const nombres = [...new Set([...html.matchAll(/href="([^"?#]+\.(?:js|txt|md))"/gi)]
+                .map(m => decodeURIComponent(m[1]).replace(/^\.?\//, '')))].sort((a, b) => a.localeCompare(b, 'es'));
+            if (nombres.length) return nombres;
+        }
     } catch (e) { /* sigue al sondeo */ }
-    // Via 2: sondeo de ids conocidos (defaults + ampliacion opcional)
+    // Via 3: sondeo (base + conocidos + tarjetas + extras manuales)
     const idsBase = ['constitucion', 'sanidad', 'carreteras', 'incendios', 'educacion', 'accesibilidad',
         'loidg', 'justicia', 'divisionterritorial', 'nedg', 'ntdg', 'ndtig', 'publicidad',
         'dispositivos-electronicos', 'lsp', 'telecomunicaciones', 'gdg2026017', 'lpdap',
-        'lodepearpdrzr', 'lacrandp'];
+        'lodepearpdrzr', 'lacrandp', 'servicioselectricos'];
     const extra = (typeof BOR_LEYES_IDS !== 'undefined' && Array.isArray(BOR_LEYES_IDS)) ? BOR_LEYES_IDS : [];
-    const ids = [...new Set(idsBase.concat(extra))];
+    const ids = [...new Set(idsBase.concat(ultimosIdsConocidos, idsDerivadosDeTarjetas(), extra))];
     return ids.map(id => id + '.js');
 }
 
@@ -239,7 +293,11 @@ async function escanearCarpetaLeyes() {
             return parseLeyFile(await r.text(), nombre);
         } catch (e) { return null; }
     }));
-    return leyes.filter(Boolean);
+    const ok = leyes.filter(Boolean);
+    // Memorizar ids exitosos: el sondeo los re-intenta en la proxima carga,
+    // para que una ley nueva nunca dependa de editar listas.
+    ultimosIdsConocidos = [...new Set(ultimosIdsConocidos.concat(ok.map(l => l.id)))];
+    return ok;
 }
 
 async function cargarLeyes() {
@@ -289,14 +347,36 @@ async function firmaLeyes() {
 
 let ultimaFirma = null;
 async function revisarLeyes() {
+    // 1) Intento rapido: comparar la firma de los archivos ya conocidos.
     const f = await firmaLeyes();
-    if (!f) return;
-    if (ultimaFirma === null) { ultimaFirma = f; return; }
-    if (f !== ultimaFirma) {
+    if (f && ultimaFirma !== null && f !== ultimaFirma) {
         ultimaFirma = f;
         await publicarLeyes();
         document.dispatchEvent(new CustomEvent('bor:leyes-actualizadas'));
+        return;
     }
+    if (f && ultimaFirma === null) ultimaFirma = f;
+    // 2) Comprobar si hay leyes nuevas que aun no estan en LEYES: ids sacados
+    //    de las tarjetas del BOR y de BOR_LEYES_IDS (asi una ley nueva se
+    //    publica sola al anadir su archivo + tarjeta, sin editar listas).
+    try {
+        const actuales = new Set((window.LEYES || []).map(l => l.id));
+        const candidatos = [...new Set(idsDerivadosDeTarjetas()
+            .concat((typeof BOR_LEYES_IDS !== 'undefined' && Array.isArray(BOR_LEYES_IDS)) ? BOR_LEYES_IDS : []))]
+            .filter(id => id && !actuales.has(id));
+        let algunaNueva = false;
+        for (const id of candidatos) {
+            try {
+                const r = await fetchSinCache(BOR_CARPETA_LEYES + encodeURIComponent(id) + '.js');
+                if (r.ok) { algunaNueva = true; break; }
+            } catch (e) { /* nada */ }
+        }
+        if (algunaNueva) {
+            await publicarLeyes();
+            ultimaFirma = await firmaLeyes();
+            document.dispatchEvent(new CustomEvent('bor:leyes-actualizadas'));
+        }
+    } catch (e) { /* nada */ }
 }
 function iniciarVigilanteLeyes() {
     setInterval(revisarLeyes, 30000);
@@ -312,17 +392,17 @@ publicarLeyes().then(() => {
     }
 });
 
-// ------------------------------------------------------------
-// API publica del renderizado markdown (la usa bor.html):
-//   window.BOR_MD.render(texto)      -> [{tipo:'h'|'p'|'ul'|'ol', html}]
-//   window.BOR_MD.plano(texto)       -> texto limpio (copiar/descargar/imprimir)
-//   window.BOR_MD.inline(s)          -> HTML en linea (historial, etc.)
-// ------------------------------------------------------------
+// API publica del renderizado (la usa bor.html):
+//   window.BOR_MD.render(texto)  -> [{tipo:'h'|'p'|'ul'|'ol', html, tituloLey}]
+//   window.BOR_MD.plano(texto)   -> texto limpio (copiar/descargar/imprimir)
+//   window.BOR_MD.inline(s)      -> HTML en linea (historial, etc.)
+//   window.BOR_MD.esTitulo(t)    -> true si la linea es TITULO/Articulo/...
 if (typeof window !== 'undefined') {
     window.BOR_MD = {
         render: renderMarkdown,
         plano: quitarMarkdown,
         inline: mdInline,
-        escapa: escapaHTML
+        escapa: escapaHTML,
+        esTitulo: t => RE_TITULO_LEY.test(String(t || ''))
     };
 }

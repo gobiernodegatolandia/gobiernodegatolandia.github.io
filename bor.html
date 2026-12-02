@@ -575,6 +575,13 @@
             });
         }
 
+        // Sondeo extra para leyes.js: ids sacados de las tarjetas del propio
+        // BOR (asi una ley nueva publicada en el BOR se descubre sola, sin
+        // editar ninguna lista). Si no hay tarjetas, no aporta nada y da igual.
+        window.TARJETAS_BOR = [...document.querySelectorAll('#lista a[href], .tarjeta-ley, [data-ley]')]
+            .map(el => el.getAttribute('href') || el.getAttribute('data-ley') || el.dataset.href || '')
+            .filter(Boolean);
+
         document.addEventListener('DOMContentLoaded', () => {
             if (window.LEYES) renderizarLista();
         });
@@ -623,15 +630,33 @@
             sep.className = 'ley-sep';
             contentArea.appendChild(sep);
 
-            // Renderizado con Markdown (**negrita**, # encabezados, listas,
-            // enlaces...). Los "---" internos se detectan y se quitan.
-            const esTituloLinea = t => /^(TÍTULO|CAPÍTULO|SECCIÓN|Artículo|PREÁMBULO|DISPOSICIÓN)/i.test(t.trim());
+            // Renderizado: cada linea es un parrafo (nunca se juntan lineas),
+            // "TITULO / CAPITULO / Articulo..." se resaltan y generan indice,
+            // y el markdown (**negrita**, # encabezados, listas, enlaces) se
+            // interpreta. Los "---" internos se detectan y se quitan.
+            const esTituloLinea = t => (window.BOR_MD && window.BOR_MD.esTitulo)
+                ? window.BOR_MD.esTitulo(t)
+                : /^(TÍTULO|CAPÍTULO|SECCIÓN|Artículo|PREÁMBULO|DISPOSICIÓN)/i.test(String(t).trim());
             const MD = window.BOR_MD;
             let secIdx = 0;
+            const ponerIndice = (el, textoPlano) => {
+                const sid = 'section-' + (secIdx++);
+                el.id = sid;
+                const a = document.createElement('a');
+                a.href = "#";
+                a.innerHTML = `<i class="fa-solid fa-chevron-right" style="font-size:0.6rem; opacity:0.5"></i> ${textoPlano.substring(0, 35)}${textoPlano.length > 35 ? '...' : ''}`;
+                a.onclick = (e) => {
+                    e.preventDefault();
+                    document.getElementById(sid).scrollIntoView({ behavior: 'smooth' });
+                };
+                indice.appendChild(a);
+            };
             if (MD && typeof MD.render === 'function') {
                 MD.render(l.texto).forEach(bloque => {
                     let el;
-                    if (bloque.tipo === 'h') {
+                    const esTitulo = bloque.tituloLey || (bloque.tipo === 'h' && esTituloLinea(bloque.html.replace(/<[^>]+>/g, '')));
+                    if (bloque.tipo === 'h' || bloque.tipo === 'p' && esTitulo) {
+                        // Titulo de ley o "# ..." -> estilo destacado
                         el = document.createElement('h2');
                         el.innerHTML = bloque.html;
                         el.style.cssText = "color:var(--primary); font-weight:800; font-size:1.25rem; margin:36px 0 14px; border-left:4px solid var(--accent); padding-left:15px; scroll-margin-top:30px;";
@@ -641,23 +666,11 @@
                         el.style.cssText = "margin:0 0 18px 26px;";
                     } else {
                         el = document.createElement('p');
-                        el.innerHTML = bloque.html;
+                        el.innerHTML = bloque.html;   // una sola linea: no se une con ninguna otra
                         el.style.marginBottom = "18px";
                     }
                     // El indice lateral usa los titulos de siempre y los "# ..."
-                    const textoPlano = el.textContent || '';
-                    if (el.tagName === 'H2' || esTituloLinea(textoPlano)) {
-                        const sid = 'section-' + (secIdx++);
-                        el.id = sid;
-                        const a = document.createElement('a');
-                        a.href = "#";
-                        a.innerHTML = `<i class="fa-solid fa-chevron-right" style="font-size:0.6rem; opacity:0.5"></i> ${textoPlano.substring(0, 35)}${textoPlano.length > 35 ? '...' : ''}`;
-                        a.onclick = (e) => {
-                            e.preventDefault();
-                            document.getElementById(sid).scrollIntoView({ behavior: 'smooth' });
-                        };
-                        indice.appendChild(a);
-                    }
+                    if (el.tagName === 'H2') ponerIndice(el, el.textContent || '');
                     contentArea.appendChild(el);
                 });
             } else {
@@ -668,14 +681,8 @@
                     p.textContent = line;
                     p.style.marginBottom = "18px";
                     if (esTituloLinea(line)) {
-                        const sid = 'section-' + i;
-                        p.id = sid;
                         p.style.cssText = "color:var(--primary); font-weight:800; font-size:1.2rem; margin-top:40px; border-left:4px solid var(--accent); padding-left:15px; scroll-margin-top:30px;";
-                        const a = document.createElement('a');
-                        a.href = "#";
-                        a.innerHTML = `<i class="fa-solid fa-chevron-right" style="font-size:0.6rem; opacity:0.5"></i> ${line.substring(0, 35)}...`;
-                        a.onclick = (e) => { e.preventDefault(); document.getElementById(sid).scrollIntoView({ behavior: 'smooth' }); };
-                        indice.appendChild(a);
+                        ponerIndice(p, line);
                     }
                     contentArea.appendChild(p);
                 });
