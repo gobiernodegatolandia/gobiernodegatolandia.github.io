@@ -1,5 +1,4 @@
 `
----
 id: servicioselectricos
 titulo: "Ley de Servicios Eléctricos"
 meta: "BOR nº 020 · 02/12/2026 · Asamblea Nacional"
@@ -537,7 +536,5 @@ Se faculta y ordena al Gobierno del Reino Democrático de Gatolandia a aprobar, 
 **Segunda. Entrada en vigor.**
 
 Esta Ley entrará en vigor a los **inmediatamente** a su publicación en el Boletín Oficial del Reino Democrático de Gatolandia.
-
----
 
 `;
