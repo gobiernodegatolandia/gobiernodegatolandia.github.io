@@ -1,0 +1,24 @@
+# INDICE AUTOMATICO DE LEYES DEL BOR
+# Una linea por archivo. Generado con: node bor/generar-indice.js
+# (puedes anadir/quitar lineas a mano si quieres controlar qué se publica)
+accesibilidad.js
+carreteras.js
+constitucion.js
+dispositivos-electronicos.js
+divisionterritorial.js
+educacion.js
+gdg2026017.js
+incendios.js
+justicia.js
+lacrandp.js
+lodepearpdrzr.js
+loidg.js
+lpdap.js
+lsp.js
+ndtig.js
+nedg.js
+ntdg.js
+publicidad.js
+sanidad.js
+servicioselectricos.js
+telecomunicaciones.js
