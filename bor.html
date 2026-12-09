@@ -31,6 +31,17 @@
             transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
+        /* El texto legal NO debe transicionar margenes/alturas: evita que
+           los parrafos "bailen" o se solapen al abrir una ley (espaciado). */
+        .legal-text p,
+        .legal-text h2,
+        .legal-text ul,
+        .legal-text ol,
+        .legal-text li,
+        .legal-text figure {
+            transition: none;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             background: var(--bg-body);
@@ -511,7 +522,8 @@
             </div>
             <div class="tag-vigente" id="estado-tag">Vigente</div>
             <div class="action-btn" onclick="copiarLey()" title="Copiar Texto"><i class="fa-solid fa-copy"></i></div>
-            <div class="action-btn" onclick="descargarLey()" title="Descargar Ley"><i class="fa-solid fa-download"></i></div>
+            <div class="action-btn" onclick="descargarPDF()" title="Descargar PDF"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="action-btn" onclick="descargarTXT()" title="Descargar texto (.txt)"><i class="fa-solid fa-file-lines"></i></div>
             <div class="action-btn" onclick="imprimirLey()" title="Imprimir Ley"><i class="fa-solid fa-print"></i></div>
         </div>
 
@@ -575,6 +587,13 @@
             });
         }
 
+        // Sondeo extra para leyes.js: ids sacados de las tarjetas del propio
+        // BOR (asi una ley nueva publicada en el BOR se descubre sola, sin
+        // editar ninguna lista). Si no hay tarjetas, no aporta nada y da igual.
+        window.TARJETAS_BOR = [...document.querySelectorAll('#lista a[href], .tarjeta-ley, [data-ley]')]
+            .map(el => el.getAttribute('href') || el.getAttribute('data-ley') || el.dataset.href || '')
+            .filter(Boolean);
+
         document.addEventListener('DOMContentLoaded', () => {
             if (window.LEYES) renderizarLista();
         });
@@ -623,41 +642,59 @@
             sep.className = 'ley-sep';
             contentArea.appendChild(sep);
 
-            // Renderizado con Markdown (**negrita**, # encabezados, listas,
-            // enlaces...). Los "---" internos se detectan y se quitan.
-            const esTituloLinea = t => /^(TÍTULO|CAPÍTULO|SECCIÓN|Artículo|PREÁMBULO|DISPOSICIÓN)/i.test(t.trim());
+            // Renderizado: cada linea es un parrafo (nunca se juntan lineas),
+            // "TITULO / CAPITULO / Articulo..." se resaltan y generan indice,
+            // y el markdown (**negrita**, # encabezados, listas, enlaces) se
+            // interpreta. Los "---" internos se detectan y se quitan.
+            const esTituloLinea = t => (window.BOR_MD && window.BOR_MD.esTitulo)
+                ? window.BOR_MD.esTitulo(t)
+                : /^(TÍTULO|CAPÍTULO|SECCIÓN|Artículo|PREÁMBULO|DISPOSICIÓN)/i.test(String(t).trim());
             const MD = window.BOR_MD;
+            // Estilos del resaltado legal (TITULO/Articulo/...), compartidos
+            // con el PDF: se inyectan una sola vez.
+            if (MD && MD.css && !document.getElementById('bor-estilo-ley')) {
+                const st = document.createElement('style');
+                st.id = 'bor-estilo-ley';
+                st.textContent = MD.css;
+                document.head.appendChild(st);
+            }
             let secIdx = 0;
+            const ponerIndice = (el, textoPlano) => {
+                const sid = 'section-' + (secIdx++);
+                el.id = sid;
+                const a = document.createElement('a');
+                a.href = "#";
+                a.innerHTML = `<i class="fa-solid fa-chevron-right" style="font-size:0.6rem; opacity:0.5"></i> ${textoPlano.substring(0, 35)}${textoPlano.length > 35 ? '...' : ''}`;
+                a.onclick = (e) => {
+                    e.preventDefault();
+                    document.getElementById(sid).scrollIntoView({ behavior: 'smooth' });
+                };
+                indice.appendChild(a);
+            };
             if (MD && typeof MD.render === 'function') {
                 MD.render(l.texto).forEach(bloque => {
                     let el;
-                    if (bloque.tipo === 'h') {
-                        el = document.createElement('h2');
+                    const esTitulo = bloque.tituloLey || (bloque.tipo === 'h' && esTituloLinea(bloque.html.replace(/<[^>]+>/g, '')));
+                    if (bloque.tipo === 'fig') {
+                        // Imagen markdown con pie de pagina
+                        el = document.createElement('div');
                         el.innerHTML = bloque.html;
-                        el.style.cssText = "color:var(--primary); font-weight:800; font-size:1.25rem; margin:36px 0 14px; border-left:4px solid var(--accent); padding-left:15px; scroll-margin-top:30px;";
+                    } else if (bloque.tipo === 'h' || (bloque.tipo === 'p' && esTitulo)) {
+                        // "TITULO I / CAPITULO / Articulo / DISPOSICION..." y
+                        // encabezados "#" -> estilo destacado (resaltado garantizado)
+                        el = document.createElement('h2');
+                        el.className = 'titulo-ley' + (/^\s*(Art[ií]culo|ART[IÍ]CULO)/.test((bloque.lineas[0] || '').replace(/^#{1,6}\s+/, '')) ? ' articulo' : '');
+                        el.innerHTML = bloque.html;
                     } else if (bloque.tipo === 'ul' || bloque.tipo === 'ol') {
                         el = document.createElement(bloque.tipo);
+                        el.className = 'md-lista';
                         el.innerHTML = bloque.html;
-                        el.style.cssText = "margin:0 0 18px 26px;";
                     } else {
                         el = document.createElement('p');
-                        el.innerHTML = bloque.html;
-                        el.style.marginBottom = "18px";
+                        el.innerHTML = bloque.html;   // una sola linea: no se une con ninguna otra
                     }
-                    // El indice lateral usa los titulos de siempre y los "# ..."
-                    const textoPlano = el.textContent || '';
-                    if (el.tagName === 'H2' || esTituloLinea(textoPlano)) {
-                        const sid = 'section-' + (secIdx++);
-                        el.id = sid;
-                        const a = document.createElement('a');
-                        a.href = "#";
-                        a.innerHTML = `<i class="fa-solid fa-chevron-right" style="font-size:0.6rem; opacity:0.5"></i> ${textoPlano.substring(0, 35)}${textoPlano.length > 35 ? '...' : ''}`;
-                        a.onclick = (e) => {
-                            e.preventDefault();
-                            document.getElementById(sid).scrollIntoView({ behavior: 'smooth' });
-                        };
-                        indice.appendChild(a);
-                    }
+                    // El indice lateral usa los titulos de siempre y los "#"
+                    if (el.tagName === 'H2') ponerIndice(el, el.textContent || '');
                     contentArea.appendChild(el);
                 });
             } else {
@@ -668,14 +705,8 @@
                     p.textContent = line;
                     p.style.marginBottom = "18px";
                     if (esTituloLinea(line)) {
-                        const sid = 'section-' + i;
-                        p.id = sid;
                         p.style.cssText = "color:var(--primary); font-weight:800; font-size:1.2rem; margin-top:40px; border-left:4px solid var(--accent); padding-left:15px; scroll-margin-top:30px;";
-                        const a = document.createElement('a');
-                        a.href = "#";
-                        a.innerHTML = `<i class="fa-solid fa-chevron-right" style="font-size:0.6rem; opacity:0.5"></i> ${line.substring(0, 35)}...`;
-                        a.onclick = (e) => { e.preventDefault(); document.getElementById(sid).scrollIntoView({ behavior: 'smooth' }); };
-                        indice.appendChild(a);
+                        ponerIndice(p, line);
                     }
                     contentArea.appendChild(p);
                 });
@@ -708,13 +739,27 @@
         }
 
         // Nombre de archivo a partir del título de la ley (sin caracteres inválidos).
-        function nombreArchivoLey() {
+        function nombreArchivoLey(ext) {
             const base = (leyActual && leyActual.titulo) ? leyActual.titulo : 'ley';
             return base
                 .replace(/[<>:"/\\|?*\u0000-\u001F]/g, '')
                 .replace(/\s+/g, ' ')
                 .trim()
-                .substring(0, 120) + '.txt';
+                .substring(0, 120) + '.' + (ext || 'txt');
+        }
+
+        // HTML del cuerpo de la ley (con el resaltado legal ya aplicado),
+        // reutilizado por el PDF y la impresion.
+        function htmlLeyParaDocumento() {
+            const area = document.getElementById('textoLey');
+            if (!area || !area.innerHTML) {
+                const plano = textoCompleto().split('\n').map(l => escapaHTMLTexto(l)).join('<br>');
+                return '<h1>' + escapaHTMLTexto(leyActual ? leyActual.titulo : 'Ley') + '</h1>' + plano;
+            }
+            return area.innerHTML;
+        }
+        function escapaHTMLTexto(s) {
+            return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         }
 
         function copiarLey() {
@@ -739,18 +784,102 @@
             done();
         }
 
-        function descargarLey() {
+        function descargarTXT() {
             if (!leyActual) return;
             const blob = new Blob(['\uFEFF' + textoCompleto()], { type: 'text/plain;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = nombreArchivoLey(); // el título de la ley es el nombre del archivo
+            a.download = nombreArchivoLey('txt'); // el título de la ley es el nombre del archivo
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             setTimeout(() => URL.revokeObjectURL(url), 1500);
             notify('Descargando «' + a.download + '»');
+        }
+
+        // ------------------------------------------------------------
+        // DESCARGA EN PDF: abre la ley en una ventana con formato oficial
+        // del BOR y lanza el cuadro de impresion. En ordenadores, elegir
+        // "Guardar como PDF" como destino -> descarga un .pdf real con el
+        // titulo de la ley (nombre del documento y del archivo). En moviles
+        // sin impresora se ofrece compartir/guardar el documento.
+        // ------------------------------------------------------------
+        let descargandoPDF = false;
+        function descargarPDF() {
+            if (!leyActual || descargandoPDF) return;
+            descargandoPDF = true;
+            notify('Preparando PDF… (en el cuadro, elige «Guardar como PDF»)');
+            const win = window.open('', '_blank');
+            if (!win) {
+                // Bloqueado por el navegador: alternativa en iframe oculto
+                const iframe = document.createElement('iframe');
+                iframe.style.cssText = 'position:fixed; right:0; bottom:0; width:0; height:0; border:0;';
+                document.body.appendChild(iframe);
+                const doc = iframe.contentDocument || iframe.contentWindow.document;
+                doc.open();
+                doc.write(paginaHTMLParaPDF());
+                doc.close();
+                setTimeout(() => {
+                    try { iframe.contentWindow.focus(); iframe.contentWindow.print(); } catch (e) {}
+                    setTimeout(() => iframe.remove(), 60000);
+                }, 700);
+                descargandoPDF = false;
+                return;
+            }
+            win.document.open();
+            win.document.write(paginaHTMLParaPDF());
+            win.document.close();
+            let listo = false;
+            const lanzar = () => {
+                if (listo) return; listo = true;
+                setTimeout(() => {
+                    try {
+                        win.focus();
+                        win.print();
+                    } catch (e) {}
+                    descargandoPDF = false;
+                }, 600);
+            };
+            win.onload = lanzar;
+            setTimeout(lanzar, 2500); // por si onload no llega a dispararse
+        }
+
+        function paginaHTMLParaPDF() {
+            const l = leyActual;
+            const cssBase = (window.BOR_MD && window.BOR_MD.css) ? window.BOR_MD.css : '';
+            return '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">' +
+                '<title>' + escapaHTMLTexto(l.titulo) + '</title>' +
+                '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">' +
+                '<style>' +
+                ':root{--primary:#0f172a;--accent:#d4af37;--text-muted:#64748b;--border:#e2e8f0;}' +
+                '*{box-sizing:border-box}' +
+                'body{font-family:Inter,Arial,sans-serif;color:#1e293b;line-height:1.7;font-size:11.5pt;margin:0;padding:0}' +
+                '.bor-cab{text-align:center;border-bottom:3px double #0f172a;padding-bottom:14px;margin-bottom:26px}' +
+                '.bor-cab .escudo{font-size:9pt;letter-spacing:3px;text-transform:uppercase;color:#64748b}' +
+                '.bor-cab h1{font-size:15pt;margin:6px 0 2px;color:#0f172a;text-transform:uppercase;letter-spacing:1px}' +
+                '.bor-pie{position:fixed;bottom:0;left:0;right:0;text-align:center;font-size:8pt;color:#64748b;border-top:1px solid #e2e8f0;padding:6px 0}' +
+                '#textoLey{max-width:100%}' +
+                '#textoLey p{margin:0 0 12px; text-align:justify}' +
+                '#textoLey h2.titulo-ley{color:#0f172a;font-weight:800;font-size:13pt;margin:26px 0 10px;border-left:4px solid #d4af37;padding-left:12px;page-break-after:avoid}' +
+                '#textoLey h2.titulo-ley.articulo{font-size:11.5pt;color:#8a6d1a}' +
+                '#textoLey ul.md-lista,#textoLey ol.md-lista{margin:0 0 12px 22px}' +
+                '#textoLey figure.md-fig{margin:18px auto;text-align:center;max-width:70%}' +
+                '#textoLey figure.md-fig img{max-width:100%}' +
+                '#textoLey figure.md-fig figcaption{font-size:8.5pt;color:#64748b;font-style:italic}' +
+                '@media print{' +
+                '  @page{size:A4;margin:20mm 18mm 24mm}' +
+                '  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+                '  a{color:inherit;text-decoration:none}' +
+                '}' +
+                cssBase.replace(/#textoLey/g, '#textoLey') +
+                '</style></head><body>' +
+                '<div class="bor-cab"><div class="escudo">Reino Democrático de Gatolandia</div>' +
+                '<h1>Boletín Oficial del Reino (BOR)</h1>' +
+                '<div style="font-size:10pt;color:#64748b">' + escapaHTMLTexto(l.meta || '') + '</div></div>' +
+                '<article id="textoLey">' + htmlLeyParaDocumento() + '</article>' +
+                '<div class="bor-pie">Boletín Oficial del Reino Democrático de Gatolandia · bor.html</div>' +
+                '</body></html>';
         }
 
         function imprimirLey() {
