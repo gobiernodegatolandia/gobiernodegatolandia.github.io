@@ -62,8 +62,23 @@ function escapaHTML(s) {
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
+function esTituloLey(t) {
+    // Lineas tipo "TITULO I:", "CAPÍTULO II", "Artículo 5.", "DISPOSICIÓN...",
+    // "PREÁMBULO", "LEY nº ...", "SECCIÓN..." -> se resaltan y van al índice.
+    return RE_TITULO_LEY.test(String(t == null ? '' : t).replace(/^#{1,6}\s+/, '').trim());
+}
 function mdInline(s) {
-    var t = escapaHTML(s);
+    var t = String(s == null ? '' : s);
+    // Imagen con pie: ![Pie de foto](https://.../foto.png)
+    var figs = [];
+    t = t.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (_, alt, url) {
+        if (!/^(https?:\/\/|\.?\/)/i.test(url)) return escapaHTML(_);
+        var i = figs.length;
+        figs.push('<figure class="md-fig"><img src="' + url + '" alt="' + escapaHTML(alt) +
+            '" loading="lazy">' + (alt ? '<figcaption>' + escapaHTML(alt) + '</figcaption>' : '') + '</figure>');
+        return '\u0000FIG' + i + '\u0000';
+    });
+    t = escapaHTML(t);
     t = t.replace(/`([^`]+)`/g, '<code>$1</code>');
     t = t.replace(/\*\*([^*]+?)\*\*/g, '<strong>$1</strong>');
     t = t.replace(/__([^_]+?)__/g, '<strong>$1</strong>');
@@ -72,6 +87,7 @@ function mdInline(s) {
         if (!/^(https?:\/\/|#|\/)/i.test(url)) return txt;
         return '<a href="' + url + '" target="_blank" rel="noopener">' + txt + '</a>';
     });
+    t = t.replace(/\u0000FIG(\d+)\u0000/g, function (_, i) { return figs[+i]; });
     return t;
 }
 function esSeparadorMD(l) {
@@ -90,7 +106,23 @@ function esListaMD(l) {
 }
 // Lineas que son "titulos de ley" sin markdown (TITULO I:, Articulo 5., ...).
 // Se resaltan y generan indice, como siempre.
-var RE_TITULO_LEY = /^\s*((LEY|CONSTITUC[IÓ]N)\b|(PRE[AÁ]MBULO|DISPOSICI[ÓO]N(?:ES)?( ADJUNTAS| FINALES| TRANSITORIAS| GENERALES| ADICIONALES)?\b)|(T[IÍ]TULO|CAP[IÍ]TULO|SECCI[ÓO]N)\s+[IVXLCDM0-9]+|(Art[ií]culo|ART[IÍ]CULO)\s+[0-9IVXLC]+(\.|\s|-))/;
+var RE_TITULO_LEY = /^\s*((LEY|CONSTITUC[IÓ]N)\b|(PRE[AÁ]MBULO|EXPOSICI[ÓO]N(?:\s+DE\s+MOTIVOS)?|DISPOSICI[ÓO]N(?:ES)?( ADJUNTAS| FINALES| TRANSITORIAS| GENERALES| ADICIONALES)?\b)|(T[IÍ]TULO|CAP[IÍ]TULO|SECCI[ÓO]N)\s+[IVXLCDM0-9]+|(Art[ií]culo|ART[IÍ]CULO)\s+[0-9IVXLC]+(\.|\s|-))/;
+
+// Reglas CSS del resaltado de textos legales (mismo estilo en pantalla y PDF).
+// Se aplican por clase dentro de #textoLey, asi que tambien las leyes antiguas
+// sin markdown salen resaltadas exactamente como antes.
+var BOR_CSS_LEY = [
+    '#textoLey p { margin: 0 0 18px; }',
+    '#textoLey h2.titulo-ley { color: var(--primary); font-weight: 800; font-size: 1.3rem; margin: 40px 0 16px; border-left: 4px solid var(--accent); padding-left: 15px; scroll-margin-top: 30px; line-height: 1.35; }',
+    '#textoLey h2.titulo-ley.articulo { font-size: 1.08rem; color: var(--accent); margin: 30px 0 12px; }',
+    '#textoLey ul.md-lista, #textoLey ol.md-lista { margin: 0 0 18px 26px; }',
+    '#textoLey li { margin-bottom: 6px; }',
+    '#textoLey a { color: var(--accent); text-decoration: underline; }',
+    '#textoLey code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }',
+    '#textoLey figure.md-fig { margin: 26px auto; text-align: center; max-width: 640px; }',
+    '#textoLey figure.md-fig img { max-width: 100%; border-radius: 8px; border: 1px solid var(--border); }',
+    '#textoLey figure.md-fig figcaption { font-size: 0.82rem; color: var(--text-muted); margin-top: 8px; font-style: italic; }'
+].join('\n');
 
 // Divide el texto en bloques. REGLA DE ORO: cada linea NO vacia es su propio
 // bloque (asi NUNCA se juntan lineas entre si, ni leyes antiguas ni nuevas).
@@ -124,12 +156,18 @@ function mdABloques(texto) {
             }
         }
         // Una linea = un parrafo (las consecutivas NO se unen).
+        // Si la linea es SOLO una imagen markdown -> bloque figura aparte.
+        var mImg = l.trim().match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+        if (mImg && /^(https?:\/\/|\.?\/)/i.test(mImg[2])) {
+            bloques.push({ tipo: 'fig', lineas: [l] });
+            i++; continue;
+        }
         bloques.push({ tipo: 'p', lineas: [l], tituloLey: RE_TITULO_LEY.test(l) });
         i++;
     }
     return bloques;
 }
-// Devuelve [{tipo:'h'|'p'|'ul'|'ol', html, tituloLey}] listo para el DOM.
+// Devuelve [{tipo:'h'|'p'|'ul'|'ol'|'fig', html, tituloLey}] listo para el DOM.
 function renderMarkdown(texto) {
     var out = [];
     mdABloques(texto).forEach(function (b) {
@@ -139,6 +177,8 @@ function renderMarkdown(texto) {
             var ord = /^\d+[.)]/.test(b.lineas[0].trim());
             var items = b.lineas.map(function (x) { return '<li>' + mdInline(x) + '</li>'; }).join('');
             out.push({ tipo: ord ? 'ol' : 'ul', lineas: b.lineas, html: items });
+        } else if (b.tipo === 'fig') {
+            out.push({ tipo: 'fig', lineas: b.lineas, html: mdInline(b.lineas[0]) });
         } else {
             out.push({ tipo: 'p', lineas: b.lineas, html: mdInline(b.lineas[0]), tituloLey: !!b.tituloLey });
         }
@@ -157,6 +197,7 @@ function quitarMarkdown(texto) {
         out.push(lineas[k]);
     }
     return out.join('\n')
+        .replace(/!\[([^\]]*)\]\(([^)]*)\)/g, function (_, alt) { return alt ? '[' + alt + ']' : ''; })
         .replace(/\*\*([^*]+?)\*\*/g, '$1')
         .replace(/__([^_]+?)__/g, '$1')
         .replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, '$1$2')
@@ -403,6 +444,7 @@ if (typeof window !== 'undefined') {
         plano: quitarMarkdown,
         inline: mdInline,
         escapa: escapaHTML,
+        css: BOR_CSS_LEY,
         esTitulo: t => RE_TITULO_LEY.test(String(t || ''))
     };
 }
