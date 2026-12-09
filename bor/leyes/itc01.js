@@ -10,8 +10,6 @@
 
 ## "PRESCRIPCIONES TÉCNICAS DE CÁLCULO, DIMENSIONAMIENTO, EJECUCIÓN Y SEGURIDAD COMPLEMENTARIA"
 
-**ÍDO.** Boletín Oficial del Reino Democrático de Gatolandia, n.º 021, de 9 de diciembre de 2026.
-
 **APROBADA** por Decreto del Gobierno del Reino, en desarrollo de la Ley BOR nº 020, de Servicios Eléctricos, y como Instrucción Técnica Complementaria de la Normativa Eléctrica Doméstica del Reino Democrático de Gatolandia (NEDG).
 
 ---
